@@ -32,7 +32,10 @@ jobs:
         
       - name: Fotocategorieën bijwerken
         run: python enrich_groups.py
-        
+
+      - name: Websitepagina's en ledenfoto's herstellen
+        run: python repair_site_content.py
+      
       - name: GitHub Pages voorbereiden
         uses: actions/configure-pages@v5
 
