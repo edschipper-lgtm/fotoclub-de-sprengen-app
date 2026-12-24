@@ -1,0 +1,6 @@
+Upload repair_site_content.py en index.html naar GitHub hoofdmap. In .github/workflows/sync.yml voeg als LAATSTE stap VOOR "GitHub Pages voorbereiden" toe:
+
+      - name: Websitepagina’s en ledenfoto’s herstellen
+        run: python repair_site_content.py
+
+Deze stap moet NA sync_website.py, sync_members.py en enrich_groups.py staan. Start daarna Actions opnieuw. Bekijk de uitvoer: tekstregels en fotos mogen niet allemaal nul zijn.
