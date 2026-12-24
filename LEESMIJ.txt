@@ -1,0 +1,9 @@
+VERSIE 4 - Fotoclub De Sprengen
+
+Publieke foto-subpagina’s en afbeeldingen kunnen na activering automatisch worden ontdekt en in de app getoond. Alleen de openbare Jimdo-website wordt uitgelezen. De beveiligde Jimdo-ledenpagina blijft buiten de synchronisatie. Eén gezamenlijk wachtwoord is gekozen, maar een echte serverbeveiliging is NOG NIET GEÏMPLEMENTEERD. Plaats geen vertrouwelijke gegevens in deze openbare app of JSON.
+
+Activeren: upload bestanden in de root van een GitHub-repository, schakel GitHub Actions in en voer sync.yml handmatig uit. Publiceer via HTTPS (bijvoorbeeld GitHub Pages). De taak probeert elke zes uur openbare pagina’s op te halen. De app leest site-content.json bij openen en elke 15 minuten. Controleer foto-rechten, hotlinking en de weergave op echte apparaten. Geen garantie dat Jimdo alle afbeeldingen direct beschikbaar stelt.
+
+OPGELOST IN VERSIE 4.1: wanneer index.html rechtstreeks vanuit Finder/Safari wordt geopend, gebruikt de app ingebouwde startinhoud. Browsers blokkeren fetch van JSON via file://. Voor ECHTE automatische updates moet de app via HTTPS gehost zijn en de GitHub Actions workflow zijn geactiveerd. De foto’s verschijnen pas na succesvolle website-synchronisatie.
+
+Versie 4.2: extra ondersteuning voor Jimdo-foto's via lazy-loading, srcset en galerijlinks. Maandthema's zijn vooraf ingevuld. Nog NIET live geactiveerd: de beheerder moet GitHub Pages/Actions instellen. Test of Jimdo de originele foto-URLs toestaat.
