@@ -1,0 +1,274 @@
+{
+  "updated": "Startinhoud van 24 december 2026; online synchronisatie nog niet geactiveerd",
+  "pages": {
+    "home": {
+      "title": "Welkom bij Fotoclub De Sprengen",
+      "blocks": [
+        "Sinds 1964 actief in Heerde, met ongeveer 30 leden."
+      ],
+      "links": [],
+      "images": []
+    },
+    "news": {
+      "title": "Nieuws",
+      "blocks": [
+        "Nieuws en activiteiten van de fotoclub."
+      ],
+      "links": [],
+      "images": []
+    },
+    "events": {
+      "title": "Activiteiten",
+      "blocks": [
+        "Clubavonden op de derde dinsdag van de maand."
+      ],
+      "links": [],
+      "images": []
+    },
+    "program": {
+      "title": "Jaarprogramma",
+      "blocks": [
+        "Seizoen 2026-2027."
+      ],
+      "links": [],
+      "images": []
+    },
+    "gallery": {
+      "title": "Foto’s",
+      "blocks": [
+        "Kies een fotocategorie hieronder."
+      ],
+      "links": [
+        {
+          "id": "workshops",
+          "label": "Foto’s uit workshops"
+        },
+        {
+          "id": "month",
+          "label": "Maandfoto’s"
+        },
+        {
+          "id": "relay",
+          "label": "Estafettefoto’s"
+        },
+        {
+          "id": "photomembers",
+          "label": "Fotopagina’s leden"
+        }
+      ],
+      "images": []
+    },
+    "workshops": {
+      "title": "Foto’s uit workshops",
+      "blocks": [
+        "Workshops en fotoresultaten."
+      ],
+      "links": [],
+      "images": []
+    },
+    "expo": {
+      "title": "EXPO",
+      "blocks": [
+        "Foto-exposities van de club."
+      ],
+      "links": [],
+      "images": []
+    },
+    "contact": {
+      "title": "Contact",
+      "blocks": [
+        "Dorpshuis De Heerd, Griftstraat 8, Heerde. E-mail: fotoclubdesprengen@gmail.com"
+      ],
+      "links": [],
+      "images": []
+    },
+    "month": {
+      "title": "Maandfoto’s",
+      "blocks": [
+        "Maandfoto november 2026: Monochroom",
+        "Maandfoto oktober 2026: Hard zacht",
+        "Maandfoto september 2026: Drie",
+        "Maandfoto mei 2026: Licht",
+        "Maandfoto maart 2026: Portret",
+        "Maandfoto februari 2026: Rook",
+        "Maandfoto januari 2026: Landschap",
+        "De foto’s worden na activering van de online synchronisatie vanaf de openbare Jimdo-pagina geladen."
+      ],
+      "links": [],
+      "images": []
+    },
+    "relay": {
+      "title": "Estafettefoto’s",
+      "blocks": [
+        "Estafettefoto’s per seizoen."
+      ],
+      "links": [],
+      "images": []
+    },
+    "photomembers": {
+      "title": "Fotopagina’s van leden",
+      "blocks": [
+        "Kies hieronder een clublid om de openbare persoonlijke fotopagina binnen de app te bekijken. Foto’s worden pas na een succesvolle online synchronisatie zichtbaar."
+      ],
+      "links": [
+        {
+          "id": "member_babs-boelens",
+          "label": "Babs Boelens"
+        },
+        {
+          "id": "member_ben-van-damme",
+          "label": "Ben van Damme"
+        },
+        {
+          "id": "member_martin-dijkslag",
+          "label": "Martin Dijkslag"
+        },
+        {
+          "id": "member_dick-de-groot",
+          "label": "Dick de Groot"
+        },
+        {
+          "id": "member_herman-hollak",
+          "label": "Herman Hollak"
+        },
+        {
+          "id": "member_maria-jutten",
+          "label": "Maria Jutten"
+        },
+        {
+          "id": "member_henk-leurink",
+          "label": "Henk Leurink"
+        },
+        {
+          "id": "member_martin-mornout",
+          "label": "Martin Mornout"
+        },
+        {
+          "id": "member_gerda-rorije",
+          "label": "Gerda Rorije"
+        },
+        {
+          "id": "member_jannes-rosman",
+          "label": "Jannes Rosman"
+        },
+        {
+          "id": "member_ed-schipper",
+          "label": "Ed Schipper"
+        },
+        {
+          "id": "member_gerhard-tibben",
+          "label": "Gerhard Tibben"
+        },
+        {
+          "id": "member_miranda-van-triest",
+          "label": "Miranda van Triest"
+        }
+      ],
+      "images": []
+    },
+    "member_babs-boelens": {
+      "title": "Babs Boelens",
+      "blocks": [
+        "Openbare fotopagina van dit clublid. Foto’s verschijnen na synchronisatie."
+      ],
+      "links": [],
+      "images": []
+    },
+    "member_ben-van-damme": {
+      "title": "Ben van Damme",
+      "blocks": [
+        "Openbare fotopagina van dit clublid. Foto’s verschijnen na synchronisatie."
+      ],
+      "links": [],
+      "images": []
+    },
+    "member_martin-dijkslag": {
+      "title": "Martin Dijkslag",
+      "blocks": [
+        "Openbare fotopagina van dit clublid. Foto’s verschijnen na synchronisatie."
+      ],
+      "links": [],
+      "images": []
+    },
+    "member_dick-de-groot": {
+      "title": "Dick de Groot",
+      "blocks": [
+        "Openbare fotopagina van dit clublid. Foto’s verschijnen na synchronisatie."
+      ],
+      "links": [],
+      "images": []
+    },
+    "member_herman-hollak": {
+      "title": "Herman Hollak",
+      "blocks": [
+        "Openbare fotopagina van dit clublid. Foto’s verschijnen na synchronisatie."
+      ],
+      "links": [],
+      "images": []
+    },
+    "member_maria-jutten": {
+      "title": "Maria Jutten",
+      "blocks": [
+        "Openbare fotopagina van dit clublid. Foto’s verschijnen na synchronisatie."
+      ],
+      "links": [],
+      "images": []
+    },
+    "member_henk-leurink": {
+      "title": "Henk Leurink",
+      "blocks": [
+        "Openbare fotopagina van dit clublid. Foto’s verschijnen na synchronisatie."
+      ],
+      "links": [],
+      "images": []
+    },
+    "member_martin-mornout": {
+      "title": "Martin Mornout",
+      "blocks": [
+        "Openbare fotopagina van dit clublid. Foto’s verschijnen na synchronisatie."
+      ],
+      "links": [],
+      "images": []
+    },
+    "member_gerda-rorije": {
+      "title": "Gerda Rorije",
+      "blocks": [
+        "Openbare fotopagina van dit clublid. Foto’s verschijnen na synchronisatie."
+      ],
+      "links": [],
+      "images": []
+    },
+    "member_jannes-rosman": {
+      "title": "Jannes Rosman",
+      "blocks": [
+        "Openbare fotopagina van dit clublid. Foto’s verschijnen na synchronisatie."
+      ],
+      "links": [],
+      "images": []
+    },
+    "member_ed-schipper": {
+      "title": "Ed Schipper",
+      "blocks": [
+        "Openbare fotopagina van dit clublid. Foto’s verschijnen na synchronisatie."
+      ],
+      "links": [],
+      "images": []
+    },
+    "member_gerhard-tibben": {
+      "title": "Gerhard Tibben",
+      "blocks": [
+        "Openbare fotopagina van dit clublid. Foto’s verschijnen na synchronisatie."
+      ],
+      "links": [],
+      "images": []
+    },
+    "member_miranda-van-triest": {
+      "title": "Miranda van Triest",
+      "blocks": [
+        "Openbare fotopagina van dit clublid. Foto’s verschijnen na synchronisatie."
+      ],
+      "links": [],
+      "images": []
+    }
+  }
+}
