@@ -26,7 +26,10 @@ jobs:
 
       - name: Jimdo website synchroniseren
         run: python sync_website.py
-
+        
+      - name: Fotocategorieën bijwerken
+        run: python enrich_groups.py
+        
       - name: GitHub Pages voorbereiden
         uses: actions/configure-pages@v5
 
