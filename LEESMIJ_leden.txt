@@ -1,0 +1,6 @@
+Voeg in .github/workflows/sync.yml direct na de stap python sync_website.py toe:
+
+      - name: Ledenfoto’s synchroniseren
+        run: python sync_members.py
+
+Laat een eventuele stap python enrich_groups.py daarna volgen. Upload index.html, upload_button.js en sync_members.py naar de hoofdmap. Start Actions opnieuw.
