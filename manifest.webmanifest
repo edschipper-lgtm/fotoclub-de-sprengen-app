@@ -1,9 +1,7 @@
 {
   "name": "Fotoclub De Sprengen",
   "short_name": "De Sprengen",
-  "description": "Fotoclub De Sprengen - Heerde",
-  "start_url": "./",
-  "scope": "./",
+  "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#edf4f8",
   "theme_color": "#123653",
@@ -11,14 +9,12 @@
     {
       "src": "icon-192.png",
       "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any maskable"
+      "type": "image/png"
     },
     {
       "src": "icon-512.png",
       "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
+      "type": "image/png"
     }
   ]
 }
