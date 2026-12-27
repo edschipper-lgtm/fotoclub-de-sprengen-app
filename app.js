@@ -507,15 +507,21 @@ function render(key) {
 
   // FOTOCOLLECTIES (maandfoto, workshopfoto, estafette)
   if (['maandfoto', 'workshopfoto', 'estafette'].includes(key)) {
+    const hasGroups = Array.isArray(p.groups) && p.groups.length > 0;
     const blocks = (p.blocks || []).map(x => typeof x === 'string' ? x : x.text || '').filter(Boolean);
-    if (blocks.length) content.append(textPanel(blocks));
+    if (!hasGroups && blocks.length) content.append(textPanel(blocks));
 
-    if (p.groups?.length) {
+    if (hasGroups) {
       for (const group of p.groups) {
         const box = el('section', 'group');
         box.append(el('h3', '', group.title || group.name || 'Fotocollectie'));
         if (group.theme) box.append(el('p', '', 'Thema: ' + group.theme));
-        if (group.blocks?.length) box.append(textPanel(group.blocks));
+        if (group.blocks?.length) {
+          group.blocks.forEach(line => {
+            const t = typeof line === 'string' ? line : line.text || '';
+            if (t && t !== group.title && t !== group.theme) box.append(el('p', '', t));
+          });
+        }
         if (group.images?.length) box.append(gallery(group.images));
         content.append(box);
       }
