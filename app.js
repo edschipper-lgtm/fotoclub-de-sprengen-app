@@ -58,11 +58,24 @@ function el(tag, cls = '', text = '') {
   return x;
 }
 
+function dedupeBlocks(lines) {
+  const seen = new Set();
+  const out = [];
+  for (const line of (lines || [])) {
+    const t = (typeof line === 'string' ? line : line?.text || '').trim();
+    if (!t) continue;
+    const key = t.toLowerCase().replace(/\s+/g, ' ');
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push(t);
+  }
+  return out;
+}
+
 function textPanel(lines) {
   const box = el('section', 'panel');
-  for (const line of lines) {
-    const t = typeof line === 'string' ? line : line.text || '';
-    if (t) box.append(el('p', '', t));
+  for (const t of dedupeBlocks(lines)) {
+    box.append(el('p', '', t));
   }
   return box;
 }
@@ -82,9 +95,32 @@ function updateViewerImage() {
   $('#img-counter').textContent = `${currentImgIndex + 1} / ${currentGallery.length}`;
 }
 
+function canonicalImgKey(url) {
+  try {
+    const u = new URL(url);
+    return (u.hostname + u.pathname).toLowerCase().replace(/\/\d+x\d+\//g, '/').replace(/\/+$/, '');
+  } catch {
+    return String(url || '').toLowerCase().split('?')[0];
+  }
+}
+
+function dedupeImages(images) {
+  const seen = new Set();
+  const out = [];
+  for (const item of (images || [])) {
+    const src = typeof item === 'string' ? item : item?.src || item?.url;
+    if (!src) continue;
+    const key = canonicalImgKey(src);
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push(item);
+  }
+  return out;
+}
+
 function gallery(images) {
   const grid = el('div', 'grid');
-  const valid = (images || []).filter(Boolean);
+  const valid = dedupeImages((images || []).filter(Boolean));
   valid.forEach((item, idx) => {
     const src = typeof item === 'string' ? item : item.src || item.url;
     if (!src) return;
@@ -513,6 +549,9 @@ function render(key) {
 
     if (hasGroups) {
       for (const group of p.groups) {
+        const gTitle = (group.title || group.name || '').toLowerCase();
+        if (key === 'maandfoto' && (gTitle.includes('workshop') || gTitle.includes('estafette'))) continue;
+        if (key === 'estafette' && (gTitle.includes('workshop') || gTitle.includes('maandfoto'))) continue;
         const box = el('section', 'group');
         box.append(el('h3', '', group.title || group.name || 'Fotocollectie'));
         if (group.theme) box.append(el('p', '', 'Thema: ' + group.theme));
@@ -527,22 +566,22 @@ function render(key) {
       }
     }
 
-    if (p.images?.length) {
+    if (!hasGroups && p.images?.length) {
       const box = el('section', 'group');
       box.append(el('h3', '', 'Foto’s'));
       box.append(gallery(p.images));
       content.append(box);
     }
 
-    // Ook eventuele gesynchroniseerde subpagina's uit site-content.json tonen
+    // Alleen aanvullende subpagina's tonen als er nog geen groepen zijn
     const allPages = appData.pages || {};
     const prefixMap = { maandfoto: 'month', workshopfoto: 'workshop', estafette: 'relay' };
-    const subEntries = Object.entries(allPages).filter(([k, v]) =>
+    const subEntries = !hasGroups ? Object.entries(allPages).filter(([k, v]) =>
       k !== key &&
       (k.startsWith(key + '_') || k.startsWith(prefixMap[key] + '_') || k.startsWith('sub_')) &&
       Array.isArray(v?.images) && v.images.length > 0 &&
       normalizeKey(v?.title || '').includes(prefixMap[key])
-    );
+    ) : [];
     for (const [, sub] of subEntries) {
       const box = el('section', 'group');
       box.append(el('h3', '', sub.title || 'Fotocollectie'));

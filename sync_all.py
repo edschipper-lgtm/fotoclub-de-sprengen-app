@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gecombineerd synchronisatiescript voor Fotoclub De Sprengen (v1.6)."""
+"""Gecombineerd synchronisatiescript voor Fotoclub De Sprengen (v1.8)."""
 import collections
 import datetime
 import html
@@ -64,7 +64,12 @@ def is_allowed_host(host):
         return False
     return any(host == h or host.endswith('.' + h) for h in IMAGE_HOSTS)
 
-def add_image(images, url):
+def canonical_image_key(url):
+    parsed = urlparse(url)
+    path = re.sub(r'/\d+x\d+/', '/', parsed.path.lower()).rstrip('/')
+    return f'{parsed.hostname}{path}'
+
+def add_image(images, seen_keys, url):
     if not url:
         return
     url = html.unescape(url).strip()
@@ -78,52 +83,54 @@ def add_image(images, url):
     low = url.lower()
     if any(tok in low for tok in SKIP_IMG_TOKENS):
         return
-    if url not in images:
+    ckey = canonical_image_key(url)
+    if ckey not in seen_keys:
+        seen_keys.add(ckey)
         images.append(url)
+
+def extract_year_range(text):
+    m = re.search(r'\b(20\d{2}\s*[-–]\s*20\d{2})\b', text)
+    return m.group(1).replace(' ', '') if m else None
 
 def is_group_heading(text):
     t = text.strip()
-    if not t or len(t) > 120:
+    if not t or len(t) > 140:
         return False
     low = t.lower()
     if any(skip in low for skip in ('klik op de foto', 'tik op de foto', 'cookiebeleid', 'privacyverklaring')):
         return False
-    if re.search(r'(maandfoto|estafette|workshop|thema\b|\bserie\s+[a-z0-9]|\b20\d{2}\s*[-–]\s*20\d{2}|\b20\d{2}\b)', low):
+    if re.search(r'(maandfoto|estafette|workshop|thema\s*[:\"\x27]|\bserie\s+[a-z0-9]|\b20\d{2}\s*[-–]\s*20\d{2})', low):
         return True
     return False
 
 def extract_module_images(node, base_url):
-    imgs = []
+    imgs, seen_keys = [], set()
     for a in node.find_all('a', href=True):
         full_href = urljoin(base_url, a['href'])
         parsed = urlparse(full_href)
         if parsed.scheme == 'https' and is_allowed_host(parsed.hostname):
             if re.search(r'\.(?:jpg|jpeg|png|webp)(?:[?#]|$)', parsed.path, re.I):
-                add_image(imgs, full_href)
+                add_image(imgs, seen_keys, full_href)
     for img in node.find_all('img'):
         for attr in ('data-original', 'data-src', 'data-image', 'data-url', 'src'):
             val = img.get(attr)
             if val:
-                add_image(imgs, urljoin(base_url, val))
-        for attr in ('data-srcset', 'srcset'):
-            srcset = img.get(attr) or ''
-            if srcset:
-                best = srcset.split(',')[-1].strip().split(' ')[0]
-                if best:
-                    add_image(imgs, urljoin(base_url, best))
+                add_image(imgs, seen_keys, urljoin(base_url, val))
+                break
     for m in IMG_EXT_RE.findall(str(node)):
-        add_image(imgs, m)
+        add_image(imgs, seen_keys, m)
     return imgs
 
-def scrape_page(session, url, allowed_sub_prefix=None):
+def scrape_page(session, url, allowed_sub_prefix=None, page_key=None):
     r = session.get(url, timeout=25)
     r.raise_for_status()
     soup = BeautifulSoup(r.text, 'html.parser')
 
     content_nodes = soup.select('.j-module') or [soup.select_one('#content') or soup.select_one('main') or soup.body]
     title = (soup.title.get_text(' ', strip=True).split(' - ')[0] if soup.title else '').strip()
-    texts, images, sub_urls, groups = [], [], [], []
+    texts, seen_text_keys, images, seen_all_keys, sub_urls, groups = [], set(), [], set(), [], []
     current_group = None
+    active_year = extract_year_range(title)
 
     for node in content_nodes:
         if not node:
@@ -132,13 +139,18 @@ def scrape_page(session, url, allowed_sub_prefix=None):
         node_texts = []
         for tag in node.find_all(['h1', 'h2', 'h3', 'p', 'li'], recursive=True):
             t = re.sub(r'\s+', ' ', tag.get_text(' ', strip=True)).strip()
-            if t and 4 < len(t) < 1600 and t not in node_texts:
-                if not any(v in t.lower() for v in ('cookiebeleid', 'privacyverklaring', 'wettelijke garantie')):
+            tkey = t.lower()
+            if t and 4 < len(t) < 1600 and tkey not in seen_text_keys:
+                if not any(v in tkey for v in ('cookiebeleid', 'privacyverklaring', 'wettelijke garantie')):
+                    seen_text_keys.add(tkey)
                     node_texts.append(t)
-                    if t not in texts:
-                        texts.append(t)
+                    texts.append(t)
 
-        # Verzamel sublinks alleen voor het eigen domein-prefix
+        for t in node_texts:
+            yr = extract_year_range(t)
+            if yr:
+                active_year = yr
+
         if allowed_sub_prefix:
             for a in node.find_all('a', href=True):
                 full_href = urljoin(r.url, a['href'])
@@ -150,34 +162,54 @@ def scrape_page(session, url, allowed_sub_prefix=None):
                         sub_urls.append(full_href)
 
         node_images = extract_module_images(node, r.url)
+        unique_node_images = []
         for im in node_images:
-            if im not in images:
+            ck = canonical_image_key(im)
+            if ck not in seen_all_keys:
+                seen_all_keys.add(ck)
                 images.append(im)
+                unique_node_images.append(im)
 
-        # Groepeer per thema/kop in de volgorde van de Jimdo-modules
         heading = next((t for t in node_texts if is_group_heading(t)), None)
         if heading:
+            h_low = heading.lower()
+            if page_key == 'maandfoto' and ('workshop' in h_low or 'estafette' in h_low):
+                continue
+            if page_key == 'estafette' and ('workshop' in h_low or 'maandfoto' in h_low):
+                continue
+            if page_key == 'workshopfoto' and ('maandfoto' in h_low or 'estafette' in h_low):
+                continue
+
+            final_heading = heading
+            if page_key == 'estafette' and re.search(r'\bserie\s+[a-z0-9]\b', h_low) and active_year and active_year not in heading:
+                final_heading = f'{active_year} · {heading}'
+
             if current_group and (current_group['images'] or current_group['blocks']):
                 groups.append(current_group)
-            current_group = {'title': heading, 'blocks': [t for t in node_texts if t != heading], 'images': list(node_images)}
-        elif node_images:
+            current_group = {
+                'title': final_heading,
+                'blocks': [t for t in node_texts if t != heading],
+                'images': list(unique_node_images),
+            }
+        elif unique_node_images:
             if not current_group:
                 current_group = {'title': title or 'Foto’s', 'blocks': list(node_texts), 'images': []}
             else:
                 for t in node_texts:
                     if t not in current_group['blocks']:
                         current_group['blocks'].append(t)
-            for im in node_images:
-                if im not in current_group['images']:
-                    current_group['images'].append(im)
+            current_group['images'].extend(unique_node_images)
 
     if current_group and (current_group['images'] or current_group['blocks']):
         groups.append(current_group)
 
-    # Filter lege kop-groepen zonder foto's als er wel andere groepen met foto's zijn
     with_images = [g for g in groups if g['images']]
     if with_images:
         groups = with_images
+
+    # Voor activiteiten: ontdubbel tekstregels extra streng
+    if page_key == 'activiteiten':
+        texts = list(dict.fromkeys(texts))
 
     return title, texts, images, sub_urls, groups
 
@@ -187,13 +219,15 @@ def main():
     pages = data.setdefault('pages', {})
 
     session = requests.Session()
-    session.headers['User-Agent'] = 'Mozilla/5.0 (compatible; FotoclubDeSprengenSync/6.0)'
+    session.headers['User-Agent'] = 'Mozilla/5.0 (compatible; FotoclubDeSprengenSync/8.0)'
 
     updated = 0
     for key, route in ROOT_PAGES.items():
         try:
             prefix = SUB_PREFIX_BY_KEY.get(key)
-            title, blocks, images, sub_urls, groups = scrape_page(session, BASE + route, allowed_sub_prefix=prefix)
+            title, blocks, images, sub_urls, groups = scrape_page(
+                session, BASE + route, allowed_sub_prefix=prefix, page_key=key
+            )
 
             if key in ('maandfoto', 'workshopfoto', 'estafette') and prefix:
                 seen_subs = set()
@@ -204,7 +238,9 @@ def main():
                         continue
                     seen_subs.add(sub_url)
                     try:
-                        sub_title, sub_blocks, sub_images, _, sub_groups = scrape_page(session, sub_url, allowed_sub_prefix=None)
+                        sub_title, sub_blocks, sub_images, _, sub_groups = scrape_page(
+                            session, sub_url, allowed_sub_prefix=None, page_key=key
+                        )
                         if sub_groups:
                             groups.extend(sub_groups)
                         elif sub_images:
@@ -223,13 +259,8 @@ def main():
                     'images': images[:120],
                     'links': [],
                 }
-                if groups:
+                if groups and key in ('maandfoto', 'workshopfoto', 'estafette'):
                     entry['groups'] = groups
-                prev = pages.get(key) or {}
-                if not entry.get('images') and prev.get('images'):
-                    entry['images'] = prev['images']
-                if not entry.get('groups') and prev.get('groups'):
-                    entry['groups'] = prev['groups']
                 pages[key] = entry
                 updated += 1
                 print(f'[OK] {key}: {len(blocks)} regels, {len(images)} fotos, {len(groups)} themagroepen')
