@@ -1,5 +1,4 @@
 const LEDEN_LOGIN_URL = 'https://script.google.com/macros/s/AKfycbx_Mf0zTHEdq3-m-pPsaufG4jyR5eqdIMq2vFCM--vtSyGknp2sEK2H_VWTyuDccht3/exec';
-const UPLOAD_URL = 'https://script.google.com/macros/s/AKfycbwygxRsnKb2V8m6NGVhtmMvxTqtv9fyq2ZiqG3amauzPlWknhVuz_hH13EPYHNKdXSO/exec';
 
 const NAV_PAGES = [
   ['home', '🏠 Home'],
@@ -10,7 +9,8 @@ const NAV_PAGES = [
   ['workshops', '🎓 Workshops'],
   ['expo', '🖼️ EXPO'],
   ['contact', '✉️ Contact'],
-  ['leden', '🔐 Leden']
+  ['leden', '🔐 Leden'],
+  ['zoeken', '🔍 Zoeken']
 ];
 
 const MEMBERS = [
@@ -125,9 +125,60 @@ function downloadICS(event) {
   URL.revokeObjectURL(url);
 }
 
+function getNextClubEvening() {
+  const today = new Date().toISOString().slice(0, 10);
+  return PROGRAM_EVENTS.find(e => e.type === 'Clubavond' && e.date >= today) || null;
+}
+
 function getNextEvent() {
   const today = new Date().toISOString().slice(0, 10);
   return PROGRAM_EVENTS.find(e => e.date >= today) || null;
+}
+
+function getDeadlineInfo() {
+  const evening = getNextClubEvening();
+  if (!evening) return null;
+
+  const [y, m, d] = evening.date.split('-').map(Number);
+  const eveningDate = new Date(y, m - 1, d, 19, 30, 0);
+
+  // Deadline is the Saturday before the club evening at 23:59:59
+  const dayOfWeek = eveningDate.getDay(); // Tuesday = 2
+  const daysToSubtract = dayOfWeek === 6 ? 7 : (dayOfWeek + 1);
+  const deadline = new Date(y, m - 1, d - daysToSubtract, 23, 59, 59);
+
+  const now = new Date();
+  const msPerDay = 1000 * 60 * 60 * 24;
+  const daysToEvening = Math.max(0, Math.ceil((eveningDate - now) / msPerDay));
+  const daysToDeadline = Math.ceil((deadline - now) / msPerDay);
+
+  const deadlineFormatted = deadline.toLocaleDateString('nl-NL', {
+    weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+  });
+
+  return {
+    evening,
+    daysToEvening,
+    daysToDeadline,
+    deadlineFormatted,
+    passed: now > deadline
+  };
+}
+
+function renderDeadlineBanner() {
+  const info = getDeadlineInfo();
+  if (!info) return null;
+  const banner = el('div', 'deadline-banner');
+  const eveningText = info.daysToEvening === 0
+    ? 'vandaag'
+    : `nog ${info.daysToEvening} ${info.daysToEvening === 1 ? 'dag' : 'dagen'}`;
+
+  const deadlineText = info.passed
+    ? `Deadline verstreken (${info.deadlineFormatted} om 23:59 uur)`
+    : `nog ${Math.max(0, info.daysToDeadline)} ${Math.max(0, info.daysToDeadline) === 1 ? 'dag' : 'dagen'} tot de deadline (${info.deadlineFormatted} om 23:59 uur)`;
+
+  banner.innerHTML = `<strong>⏱️ Maandfoto deadline:</strong> ${eveningText} tot de clubavond (${info.evening.label}) · <strong>${deadlineText}</strong>.`;
+  return banner;
 }
 
 function renderBreadcrumbs(key) {
@@ -157,24 +208,6 @@ function renderBreadcrumbs(key) {
   }
 }
 
-function renderUploadPanel() {
-  const host = el('section', 'panel');
-  host.append(el('h3', '', '📷 Maandfoto insturen'));
-  const btn = el('button', 'photo-button', 'Foto uploaden');
-  const frameBox = el('div');
-  frameBox.style.marginTop = '12px';
-  btn.onclick = () => {
-    frameBox.replaceChildren();
-    const iframe = el('iframe');
-    iframe.src = UPLOAD_URL;
-    iframe.title = 'Maandfoto uploaden';
-    iframe.style.cssText = 'width:100%;height:780px;border:0;border-radius:8px';
-    frameBox.append(iframe);
-  };
-  host.append(btn, frameBox);
-  return host;
-}
-
 function getPageData(key) {
   const all = appData.pages || {};
   if (all[key]) return all[key];
@@ -194,6 +227,55 @@ function getPageData(key) {
     if (all['member_' + slug]) return all['member_' + slug];
   }
   return {};
+}
+
+function searchAllContent(query) {
+  const q = query.trim().toLowerCase();
+  if (!q) return [];
+  const results = [];
+  const pages = appData.pages || {};
+
+  // Search pages & members in site-content.json
+  for (const [key, page] of Object.entries(pages)) {
+    const title = page.title || key;
+    const blocks = (page.blocks || []).map(b => typeof b === 'string' ? b : b.text || '');
+    const matchedBlocks = blocks.filter(b => b.toLowerCase().includes(q));
+    if (title.toLowerCase().includes(q) || matchedBlocks.length) {
+      const targetKey = key.startsWith('member:') ? key : key;
+      results.push({
+        category: key.startsWith('member:') ? 'Ledenpagina' : 'Pagina',
+        title,
+        snippet: matchedBlocks[0] || blocks[0] || '',
+        targetKey
+      });
+    }
+  }
+
+  // Search members list
+  for (const name of MEMBERS) {
+    if (name.toLowerCase().includes(q) && !results.some(r => r.title === name)) {
+      results.push({
+        category: 'Clublid',
+        title: name,
+        snippet: 'Open de persoonlijke fotopagina van dit lid.',
+        targetKey: 'member:' + name
+      });
+    }
+  }
+
+  // Search program events
+  for (const ev of PROGRAM_EVENTS) {
+    if (ev.activity.toLowerCase().includes(q) || ev.type.toLowerCase().includes(q) || ev.label.toLowerCase().includes(q)) {
+      results.push({
+        category: 'Jaarprogramma',
+        title: `${ev.label} · ${ev.type}`,
+        snippet: ev.activity,
+        targetKey: 'jaarprogramma'
+      });
+    }
+  }
+
+  return results;
 }
 
 function render(key) {
@@ -220,13 +302,16 @@ function render(key) {
 
   // HOME
   if (key === 'home') {
+    const deadlineBanner = renderDeadlineBanner();
+    if (deadlineBanner) content.append(deadlineBanner);
+
     const next = getNextEvent();
     if (next) {
       const card = el('section', 'panel highlight-card');
       card.append(el('h3', '', '📅 Eerstvolgende bijeenkomst'));
       card.append(el('p', '', `${next.label} om ${next.time} uur · ${next.type}`));
       card.append(el('p', '', next.activity));
-      const calBtn = el('button', 'btn-small', 'Zet in agenda (.ics)');
+      const calBtn = el('button', 'btn-small', 'Zet in agenda');
       calBtn.style.marginTop = '8px';
       calBtn.onclick = () => downloadICS(next);
       card.append(calBtn);
@@ -238,18 +323,76 @@ function render(key) {
     return;
   }
 
-  // LEDEN
+  // ZOEKEN OVER DE HELE APP
+  if (key === 'zoeken') {
+    $('#title').textContent = '🔍 Zoeken in de app';
+    const box = el('section', 'panel');
+    box.append(el('p', '', 'Zoek op nieuws, workshops, expo-info, maandthema’s, activiteiten of clubleden.'));
+    const bar = el('div', 'search-bar');
+    const input = el('input', 'search-input');
+    input.type = 'search';
+    input.placeholder = 'Bijv. monochroom, portret, workshop, expo, Theo Bijker...';
+    const resultsBox = el('div');
+
+    const runSearch = () => {
+      resultsBox.replaceChildren();
+      const q = input.value.trim();
+      if (!q) {
+        resultsBox.append(el('p', '', 'Typ een zoekterm om resultaten te tonen.'));
+        return;
+      }
+      const matches = searchAllContent(q);
+      if (!matches.length) {
+        resultsBox.append(el('p', '', `Geen resultaten gevonden voor “${q}”.`));
+        return;
+      }
+      matches.forEach(item => {
+        const card = el('div', 'search-result-card');
+        card.append(el('div', 'search-result-meta', item.category));
+        const heading = el('strong', '', item.title);
+        card.append(heading);
+        if (item.snippet) card.append(el('p', '', item.snippet));
+        const openBtn = el('button', 'btn-small', 'Openen');
+        openBtn.onclick = () => render(item.targetKey);
+        card.append(openBtn);
+        resultsBox.append(card);
+      });
+    };
+
+    input.oninput = runSearch;
+    bar.append(input);
+    box.append(bar, resultsBox);
+    runSearch();
+    content.append(box);
+    return;
+  }
+
+  // LEDEN (met maandfoto-instructies & verplichte velden-melding)
   if (key === 'leden') {
     $('#title').textContent = '🔐 Inloggen voor clubleden';
+    const deadlineBanner = renderDeadlineBanner();
+    if (deadlineBanner) content.append(deadlineBanner);
+
     const box = el('section', 'panel');
     box.append(el('h3', '', 'Welkom bij Fotoclub De Sprengen'));
     box.append(el('p', '', 'Voer hieronder het gezamenlijke clubwachtwoord in.'));
+
+    const rulesBox = el('div', 'panel');
+    rulesBox.style.background = '#f4f8fb';
+    rulesBox.innerHTML = `
+      <h4 style="margin:0 0 6px;">Maandfoto</h4>
+      <p style="margin:0 0 6px;">Je foto wordt automatisch verkleind naar 1500 pixels aan de langszijde en verkleind tot maximaal 1MB.</p>
+      <p style="margin:0;"><strong>Alle velden zijn verplicht <span style="color:#c62828;">*</span></strong></p>
+    `;
+    box.append(rulesBox);
+
     const frame = el('iframe');
     frame.src = LEDEN_LOGIN_URL;
     frame.title = 'Beveiligde ledeninlog';
     frame.style.cssText = 'width:100%;height:80vh;min-height:600px;border:0;border-radius:8px';
     frame.setAttribute('referrerpolicy', 'no-referrer');
     box.append(frame);
+
     const open = el('a', 'photo-button', 'Open inlogpagina in nieuw tabblad');
     open.href = LEDEN_LOGIN_URL;
     open.target = '_blank';
@@ -260,7 +403,7 @@ function render(key) {
     return;
   }
 
-  // FOTO'S OVERZICHT
+  // FOTO'S OVERZICHT (geen foto's van verschillende onderdelen op dit tabblad)
   if (key === 'fotos') {
     const panel = el('section', 'group');
     panel.append(el('h3', '', 'Bekijk onze fotocollecties'));
@@ -298,8 +441,11 @@ function render(key) {
     return;
   }
 
-  // JAARPROGRAMMA MET ICS KNOPPEN
+  // JAARPROGRAMMA MET DEADLINE & "Zet in agenda" KNOPPEN
   if (key === 'jaarprogramma') {
+    const deadlineBanner = renderDeadlineBanner();
+    if (deadlineBanner) content.append(deadlineBanner);
+
     const intro = el('section', 'panel');
     intro.append(el('h3', '', 'Seizoen 2026-2027'));
     intro.append(el('p', '', 'Clubavonden: 19.30 uur in De Heerd. Mentoravonden: 19.30–22.00 uur in de Lounge bij De Heerd.'));
@@ -314,7 +460,7 @@ function render(key) {
         const dateBox = el('div', 'event-date', ev.label.replace(' ' + year, ''));
         const detail = el('div', 'event-detail');
         detail.append(el('div', '', ev.activity), el('div', 'event-type', `${ev.type} · ${ev.time} uur`));
-        const calBtn = el('button', 'btn-small', '+ Agenda');
+        const calBtn = el('button', 'btn-small', 'Zet in agenda');
         calBtn.title = 'Download agenda-item (.ics)';
         calBtn.onclick = () => downloadICS(ev);
         row.append(dateBox, detail, calBtn);
