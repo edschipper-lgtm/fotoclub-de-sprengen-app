@@ -1,4 +1,5 @@
 {
+  "updated": "2026-12-27 11:37 UTC",
   "pages": {
     "home": {
       "title": "WELKOM OP ONZE WEBSITE",
@@ -16,10 +17,21 @@
       ],
       "images": [
         "https://image.jimcdn.com/app/cms/image/transf/dimension=225x10000:format=jpg/path/sd028704db5322c2c/image/i586d8225e4e5ded1/version/1703782744/image.jpg",
-        "https://image.jimcdn.com/app/cms/image/transf/dimension=320x10000:format=jpg/path/sd028704db5322c2c/image/i586d8225e4e5ded1/version/1703782744/image.jpg",
-        "https://image.jimcdn.com/app/cms/image/transf/dimension=450x10000:format=jpg/path/sd028704db5322c2c/image/i586d8225e4e5ded1/version/1703782744/image.jpg"
+        "https://image.jimcdn.com/app/cms/image/transf/dimension=450x10000:format=jpg/path/sd028704db5322c2c/image/i586d8225e4e5ded1/version/1703782744/image.jpg",
+        "https://image.jimcdn.com/app/cms/image/transf/dimension=320x10000:format=jpg/path/sd028704db5322c2c/image/i586d8225e4e5ded1/version/1703782744/image.jpg"
       ],
-      "links": []
+      "links": [],
+      "groups": [
+        {
+          "title": "WELKOM OP ONZE WEBSITE",
+          "blocks": [],
+          "images": [
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=225x10000:format=jpg/path/sd028704db5322c2c/image/i586d8225e4e5ded1/version/1703782744/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=450x10000:format=jpg/path/sd028704db5322c2c/image/i586d8225e4e5ded1/version/1703782744/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=320x10000:format=jpg/path/sd028704db5322c2c/image/i586d8225e4e5ded1/version/1703782744/image.jpg"
+          ]
+        }
+      ]
     },
     "nieuws": {
       "title": "Volleybal Toernooi 20 december 2023",
@@ -34,18 +46,49 @@
       ],
       "images": [
         "https://image.jimcdn.com/app/cms/image/transf/dimension=301x10000:format=png/path/sd028704db5322c2c/image/i6e8260ced4e7c92c/version/1788514225/image.png",
-        "https://image.jimcdn.com/app/cms/image/transf/dimension=320x10000:format=png/path/sd028704db5322c2c/image/i6e8260ced4e7c92c/version/1788514225/image.png",
         "https://image.jimcdn.com/app/cms/image/transf/dimension=602x10000:format=png/path/sd028704db5322c2c/image/i6e8260ced4e7c92c/version/1788514225/image.png",
+        "https://image.jimcdn.com/app/cms/image/transf/dimension=320x10000:format=png/path/sd028704db5322c2c/image/i6e8260ced4e7c92c/version/1788514225/image.png",
         "https://image.jimcdn.com/app/cms/image/transf/dimension=355x10000:format=jpg/path/sd028704db5322c2c/image/idb9c1827d71aeddd/version/1729092892/image.jpg",
+        "https://image.jimcdn.com/app/cms/image/transf/dimension=710x10000:format=jpg/path/sd028704db5322c2c/image/idb9c1827d71aeddd/version/1729092892/image.jpg",
         "https://image.jimcdn.com/app/cms/image/transf/dimension=320x10000:format=jpg/path/sd028704db5322c2c/image/idb9c1827d71aeddd/version/1729092892/image.jpg",
         "https://image.jimcdn.com/app/cms/image/transf/dimension=640x10000:format=jpg/path/sd028704db5322c2c/image/idb9c1827d71aeddd/version/1729092892/image.jpg",
-        "https://image.jimcdn.com/app/cms/image/transf/dimension=710x10000:format=jpg/path/sd028704db5322c2c/image/idb9c1827d71aeddd/version/1729092892/image.jpg",
         "https://image.jimcdn.com/app/cms/image/transf/dimension=355x10000:format=jpg/path/sd028704db5322c2c/image/ia1c06d5743e635f7/version/1729093058/image.jpg",
+        "https://image.jimcdn.com/app/cms/image/transf/dimension=710x10000:format=jpg/path/sd028704db5322c2c/image/ia1c06d5743e635f7/version/1729093058/image.jpg",
         "https://image.jimcdn.com/app/cms/image/transf/dimension=320x10000:format=jpg/path/sd028704db5322c2c/image/ia1c06d5743e635f7/version/1729093058/image.jpg",
-        "https://image.jimcdn.com/app/cms/image/transf/dimension=640x10000:format=jpg/path/sd028704db5322c2c/image/ia1c06d5743e635f7/version/1729093058/image.jpg",
-        "https://image.jimcdn.com/app/cms/image/transf/dimension=710x10000:format=jpg/path/sd028704db5322c2c/image/ia1c06d5743e635f7/version/1729093058/image.jpg"
+        "https://image.jimcdn.com/app/cms/image/transf/dimension=640x10000:format=jpg/path/sd028704db5322c2c/image/ia1c06d5743e635f7/version/1729093058/image.jpg"
       ],
-      "links": []
+      "links": [],
+      "groups": [
+        {
+          "title": "Volleybal Toernooi 20 december 2023",
+          "blocks": [],
+          "images": [
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=301x10000:format=png/path/sd028704db5322c2c/image/i6e8260ced4e7c92c/version/1788514225/image.png",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=602x10000:format=png/path/sd028704db5322c2c/image/i6e8260ced4e7c92c/version/1788514225/image.png",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=320x10000:format=png/path/sd028704db5322c2c/image/i6e8260ced4e7c92c/version/1788514225/image.png",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=355x10000:format=jpg/path/sd028704db5322c2c/image/idb9c1827d71aeddd/version/1729092892/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=710x10000:format=jpg/path/sd028704db5322c2c/image/idb9c1827d71aeddd/version/1729092892/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=320x10000:format=jpg/path/sd028704db5322c2c/image/idb9c1827d71aeddd/version/1729092892/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=640x10000:format=jpg/path/sd028704db5322c2c/image/idb9c1827d71aeddd/version/1729092892/image.jpg"
+          ]
+        },
+        {
+          "title": "Onze fotoclub bestond in 2024 60 jaar !!",
+          "blocks": [
+            "Foto-expositie!",
+            "Hoe bijzonder!!",
+            "Om dat te vieren hielden we in ons dorpshuis De Heerd een foto-expositie.",
+            "Vrijdag 4 oktober opende wethouder William van Ommen de tentoonstelling.",
+            "De foto's waren de hele maand oktober te bewonderen, tijdens de openingstijden van het dorpshuis. De tentoongestelde foto's zijn hier te zien."
+          ],
+          "images": [
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=355x10000:format=jpg/path/sd028704db5322c2c/image/ia1c06d5743e635f7/version/1729093058/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=710x10000:format=jpg/path/sd028704db5322c2c/image/ia1c06d5743e635f7/version/1729093058/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=320x10000:format=jpg/path/sd028704db5322c2c/image/ia1c06d5743e635f7/version/1729093058/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=640x10000:format=jpg/path/sd028704db5322c2c/image/ia1c06d5743e635f7/version/1729093058/image.jpg"
+          ]
+        }
+      ]
     },
     "activiteiten": {
       "title": "CLUBAVONDEN",
@@ -71,15 +114,15 @@
       ],
       "images": [
         "https://image.jimcdn.com/app/cms/image/transf/dimension=207x10000:format=jpg/path/sd028704db5322c2c/image/i993fcc30ce0ee160/version/1508183678/image.jpg",
-        "https://image.jimcdn.com/app/cms/image/transf/dimension=320x10000:format=jpg/path/sd028704db5322c2c/image/i993fcc30ce0ee160/version/1508183678/image.jpg",
         "https://image.jimcdn.com/app/cms/image/transf/dimension=414x10000:format=jpg/path/sd028704db5322c2c/image/i993fcc30ce0ee160/version/1508183678/image.jpg",
+        "https://image.jimcdn.com/app/cms/image/transf/dimension=320x10000:format=jpg/path/sd028704db5322c2c/image/i993fcc30ce0ee160/version/1508183678/image.jpg",
         "https://image.jimcdn.com/app/cms/image/transf/dimension=209x10000:format=jpg/path/sd028704db5322c2c/image/ib251f775925ba950/version/1508183637/image.jpg",
+        "https://image.jimcdn.com/app/cms/image/transf/dimension=418x10000:format=jpg/path/sd028704db5322c2c/image/ib251f775925ba950/version/1508183637/image.jpg",
         "https://image.jimcdn.com/app/cms/image/transf/dimension=origxorig:format=jpg/path/sd028704db5322c2c/image/ib251f775925ba950/version/1508183637/image.jpg",
         "https://image.jimcdn.com/app/cms/image/transf/dimension=320x10000:format=jpg/path/sd028704db5322c2c/image/ib251f775925ba950/version/1508183637/image.jpg",
-        "https://image.jimcdn.com/app/cms/image/transf/dimension=418x10000:format=jpg/path/sd028704db5322c2c/image/ib251f775925ba950/version/1508183637/image.jpg",
         "https://image.jimcdn.com/app/cms/image/transf/dimension=215x10000:format=jpg/path/sd028704db5322c2c/image/i74ae257dba4177e0/version/1667033115/image.jpg",
-        "https://image.jimcdn.com/app/cms/image/transf/dimension=320x10000:format=jpg/path/sd028704db5322c2c/image/i74ae257dba4177e0/version/1667033115/image.jpg",
         "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/i74ae257dba4177e0/version/1667033115/image.jpg",
+        "https://image.jimcdn.com/app/cms/image/transf/dimension=320x10000:format=jpg/path/sd028704db5322c2c/image/i74ae257dba4177e0/version/1667033115/image.jpg",
         "https://image.jimcdn.com/app/cms/image/transf/dimension=150x150:mode=crop:format=jpg/path/sd028704db5322c2c/image/ida256ed1bbe3cf60/version/1796381633/image.jpg",
         "https://image.jimcdn.com/app/cms/image/transf/dimension=150x150:mode=crop:format=jpg/path/sd028704db5322c2c/image/i1891ebfb9afce6ea/version/1796381633/image.jpg",
         "https://image.jimcdn.com/app/cms/image/transf/dimension=150x150:mode=crop:format=jpg/path/sd028704db5322c2c/image/ie0fd002bb87971b4/version/1796381633/image.jpg",
@@ -191,7 +234,154 @@
         "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/i7898ff18e38bdf81/version/1671456189/image.jpg",
         "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/i085526cbcda24fcb/version/1671456189/image.jpg"
       ],
-      "links": []
+      "links": [],
+      "groups": [
+        {
+          "title": "CLUBAVONDEN",
+          "blocks": [
+            "CLUBAVONDEN",
+            "Elke derde dinsdag van de maand komen de leden van Fotoclub De Sprengen bij elkaar. Ons fotojaar loopt van september t/m mei. In een ontspannen sfeer worden diverse fotozaken besproken, is er aandacht voor de bespreking van de maandfoto's en kunnen fotovragen met elkaar worden besproken. De clubavonden worden gehouden in De Heerd in Heerde van 19.30 tot circa 22.00 uur.",
+            "Huiskamer groepen",
+            "Fotoclub De Sprengen is in 2023 gestart met zgn. \"huiskamergroepen\" Deze groepen worden gevormd rond een specialisme waarin men is geïnteresseerd. De huidige groepen zijn:",
+            "a. Straatfotografie",
+            "b. Natuur",
+            "c. Portret",
+            "d. Fotografie technieken",
+            "De groepen werken zelfstandig, los van de clubavonden, onderwerpen naar keuze uit. Resultaten worden op de clubavonden aan de overige leden getoond.",
+            "De huiskamergroepen staan in het teken van het uitwisselen van ervaringen op het gebied van fotografie. Vragen over compositie, zwart/wit, camera techniek etc. kunnen aan de orde komen.",
+            "De onderwerpen en activiteiten worden in onderling overleg vastgesteld. Klik hier om de foto's in de huiskamergroepen te bekijken",
+            "EN VERDER",
+            "Daarnaast wordt gedurende het jaar een aantal werkavonden of -ochtenden georganiseerd. Hierbij kun je denken aan avond/nachtfotografie, bezoek natuurparken, stedenbezoek, studio fotografie. Enkele voorbeelden van excursies die door leden van Fotoclub De Sprengen heeft excursies naar het Oude Loo in Apeldoorn, de oude Enka fabriek in Ede en Coöperatie De Eendracht in Hoorn (Heerde) georganiseerd.",
+            "Enige tijd geleden is een aantal leden op bezoek geweest bij Bootsma Technologies. Zie hier het verslag van deze interessante activiteit."
+          ],
+          "images": [
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=207x10000:format=jpg/path/sd028704db5322c2c/image/i993fcc30ce0ee160/version/1508183678/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=414x10000:format=jpg/path/sd028704db5322c2c/image/i993fcc30ce0ee160/version/1508183678/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=320x10000:format=jpg/path/sd028704db5322c2c/image/i993fcc30ce0ee160/version/1508183678/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=209x10000:format=jpg/path/sd028704db5322c2c/image/ib251f775925ba950/version/1508183637/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=418x10000:format=jpg/path/sd028704db5322c2c/image/ib251f775925ba950/version/1508183637/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=origxorig:format=jpg/path/sd028704db5322c2c/image/ib251f775925ba950/version/1508183637/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=320x10000:format=jpg/path/sd028704db5322c2c/image/ib251f775925ba950/version/1508183637/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=215x10000:format=jpg/path/sd028704db5322c2c/image/i74ae257dba4177e0/version/1667033115/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/i74ae257dba4177e0/version/1667033115/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=320x10000:format=jpg/path/sd028704db5322c2c/image/i74ae257dba4177e0/version/1667033115/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=150x150:mode=crop:format=jpg/path/sd028704db5322c2c/image/ida256ed1bbe3cf60/version/1796381633/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=150x150:mode=crop:format=jpg/path/sd028704db5322c2c/image/i1891ebfb9afce6ea/version/1796381633/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=150x150:mode=crop:format=jpg/path/sd028704db5322c2c/image/ie0fd002bb87971b4/version/1796381633/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=150x150:mode=crop:format=jpg/path/sd028704db5322c2c/image/iee4ec66e812c3934/version/1796381633/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=150x150:mode=crop:format=jpg/path/sd028704db5322c2c/image/i641a2115ad86095a/version/1796381633/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=150x150:mode=crop:format=jpg/path/sd028704db5322c2c/image/i04f1de7992e8ccea/version/1796381633/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=150x150:mode=crop:format=jpg/path/sd028704db5322c2c/image/i6b2e2192d62d7b27/version/1796381633/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=150x150:mode=crop:format=jpg/path/sd028704db5322c2c/image/i501c552c0e8ebe42/version/1796382494/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=150x150:mode=crop:format=jpg/path/sd028704db5322c2c/image/i8b9748104280aa2b/version/1796382494/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=150x150:mode=crop:format=jpg/path/sd028704db5322c2c/image/id39a71c2866c3ffc/version/1796382494/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/ida256ed1bbe3cf60/version/1796381633/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/i1891ebfb9afce6ea/version/1796381633/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/ie0fd002bb87971b4/version/1796381633/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/iee4ec66e812c3934/version/1796381633/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/i641a2115ad86095a/version/1796381633/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/i04f1de7992e8ccea/version/1796381633/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/i6b2e2192d62d7b27/version/1796381633/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/i501c552c0e8ebe42/version/1796382494/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/i8b9748104280aa2b/version/1796382494/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/id39a71c2866c3ffc/version/1796382494/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=150x150:mode=crop:format=jpg/path/sd028704db5322c2c/image/ic8c2fc7bb643fbb6/version/1796380700/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=150x150:mode=crop:format=jpg/path/sd028704db5322c2c/image/ie74ca2606b1f49a2/version/1796380700/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=150x150:mode=crop:format=jpg/path/sd028704db5322c2c/image/i6f05de8ba288bfd9/version/1796380700/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=150x150:mode=crop:format=jpg/path/sd028704db5322c2c/image/i94e6725daadf63df/version/1796380700/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=150x150:mode=crop:format=jpg/path/sd028704db5322c2c/image/i2deb39f6feb28e2f/version/1796380700/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=150x150:mode=crop:format=jpg/path/sd028704db5322c2c/image/i2f35902766993448/version/1796380700/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=150x150:mode=crop:format=jpg/path/sd028704db5322c2c/image/i3d7d46a430325447/version/1796380700/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=150x150:mode=crop:format=jpg/path/sd028704db5322c2c/image/i236d981ba8d8a404/version/1796380700/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=150x150:mode=crop:format=jpg/path/sd028704db5322c2c/image/iafc9898e189c735c/version/1796380700/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=150x150:mode=crop:format=jpg/path/sd028704db5322c2c/image/ic685739c70a06dd4/version/1796380700/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=150x150:mode=crop:format=jpg/path/sd028704db5322c2c/image/i082706c3a3c05890/version/1796380700/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=150x150:mode=crop:format=jpg/path/sd028704db5322c2c/image/icffeac5a999d7f69/version/1796380700/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=150x150:mode=crop:format=jpg/path/sd028704db5322c2c/image/i032b6df8437553ab/version/1796380700/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=150x150:mode=crop:format=jpg/path/sd028704db5322c2c/image/i179dd466a0637430/version/1796380701/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=150x150:mode=crop:format=jpg/path/sd028704db5322c2c/image/i11c2d4828b5215cc/version/1796380701/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=150x150:mode=crop:format=jpg/path/sd028704db5322c2c/image/i31adaa024424186e/version/1796380701/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=150x150:mode=crop:format=jpg/path/sd028704db5322c2c/image/i9ebd595e21d18fdf/version/1796380701/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=150x150:mode=crop:format=jpg/path/sd028704db5322c2c/image/i99a5bd5e3d4bea7a/version/1796380701/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=150x150:mode=crop:format=jpg/path/sd028704db5322c2c/image/i094bac2eaeb4280c/version/1796380701/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=150x150:mode=crop:format=jpg/path/sd028704db5322c2c/image/i17a48e6f1a3a0734/version/1796380701/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=150x150:mode=crop:format=jpg/path/sd028704db5322c2c/image/i0766615be47b0163/version/1796380701/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=150x150:mode=crop:format=jpg/path/sd028704db5322c2c/image/i8a730aa54273a50c/version/1796380701/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=150x150:mode=crop:format=jpg/path/sd028704db5322c2c/image/i1bc3fd81900d93c0/version/1796380701/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=150x150:mode=crop:format=jpg/path/sd028704db5322c2c/image/i4083a710eea1f954/version/1796380701/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=150x150:mode=crop:format=jpg/path/sd028704db5322c2c/image/i088879d1f57bd355/version/1796380701/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=150x150:mode=crop:format=jpg/path/sd028704db5322c2c/image/ia1d09b98ddaa5c0d/version/1796380701/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=150x150:mode=crop:format=jpg/path/sd028704db5322c2c/image/i97213dcddf57bc4a/version/1796380701/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=150x150:mode=crop:format=jpg/path/sd028704db5322c2c/image/i0548146ead306801/version/1796380702/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/ic8c2fc7bb643fbb6/version/1796380700/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/ie74ca2606b1f49a2/version/1796380700/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/i6f05de8ba288bfd9/version/1796380700/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/i94e6725daadf63df/version/1796380700/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/i2deb39f6feb28e2f/version/1796380700/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/i2f35902766993448/version/1796380700/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/i3d7d46a430325447/version/1796380700/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/i236d981ba8d8a404/version/1796380700/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/iafc9898e189c735c/version/1796380700/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/ic685739c70a06dd4/version/1796380700/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/i082706c3a3c05890/version/1796380700/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/icffeac5a999d7f69/version/1796380700/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/i032b6df8437553ab/version/1796380700/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/i179dd466a0637430/version/1796380701/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/i11c2d4828b5215cc/version/1796380701/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/i31adaa024424186e/version/1796380701/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/i9ebd595e21d18fdf/version/1796380701/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/i99a5bd5e3d4bea7a/version/1796380701/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/i094bac2eaeb4280c/version/1796380701/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/i17a48e6f1a3a0734/version/1796380701/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/i0766615be47b0163/version/1796380701/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/i8a730aa54273a50c/version/1796380701/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/i1bc3fd81900d93c0/version/1796380701/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/i4083a710eea1f954/version/1796380701/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/i088879d1f57bd355/version/1796380701/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/ia1d09b98ddaa5c0d/version/1796380701/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/i97213dcddf57bc4a/version/1796380701/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/i0548146ead306801/version/1796380702/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=150x150:mode=crop:format=jpg/path/sd028704db5322c2c/image/i4d1cb426e3d706ec/version/1671456189/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=150x150:mode=crop:format=jpg/path/sd028704db5322c2c/image/ifc11d6ec5710edf1/version/1671456189/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=150x150:mode=crop:format=jpg/path/sd028704db5322c2c/image/i840750b33d5a94f9/version/1671456189/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=150x150:mode=crop:format=jpg/path/sd028704db5322c2c/image/i5a65c0be0fa8ba0b/version/1671456189/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=150x150:mode=crop:format=jpg/path/sd028704db5322c2c/image/ia856bb2a3992f10e/version/1671456189/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=150x150:mode=crop:format=jpg/path/sd028704db5322c2c/image/i7bf6d7c6f553c505/version/1671456189/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=150x150:mode=crop:format=jpg/path/sd028704db5322c2c/image/ifaf4daec3cb4bcc9/version/1671456189/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=150x150:mode=crop:format=jpg/path/sd028704db5322c2c/image/icd64c5c4e72d1faf/version/1671456189/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=150x150:mode=crop:format=jpg/path/sd028704db5322c2c/image/i4dfd307f60a0b3d6/version/1671456189/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=150x150:mode=crop:format=jpg/path/sd028704db5322c2c/image/i3d2f627f74b013bd/version/1671456189/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=150x150:mode=crop:format=jpg/path/sd028704db5322c2c/image/i9554da5f2b1190ff/version/1671456189/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=150x150:mode=crop:format=jpg/path/sd028704db5322c2c/image/i6d2a802716d601e4/version/1671456189/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=150x150:mode=crop:format=jpg/path/sd028704db5322c2c/image/i9b69313b88141001/version/1671456189/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=150x150:mode=crop:format=jpg/path/sd028704db5322c2c/image/i7898ff18e38bdf81/version/1671456189/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=150x150:mode=crop:format=jpg/path/sd028704db5322c2c/image/i085526cbcda24fcb/version/1671456189/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=150x150:mode=crop:format=jpg/path/sd028704db5322c2c/image/i232444c3e41e9e57/version/1671456189/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=150x150:mode=crop:format=jpg/path/sd028704db5322c2c/image/ifd010bbc8953f7ad/version/1671456189/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=150x150:mode=crop:format=jpg/path/sd028704db5322c2c/image/ic13eca59a70dcc59/version/1671456189/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=150x150:mode=crop:format=jpg/path/sd028704db5322c2c/image/ifa84e98004d02764/version/1672219437/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/i4d1cb426e3d706ec/version/1671456189/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/ifc11d6ec5710edf1/version/1671456189/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/i840750b33d5a94f9/version/1671456189/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/i5a65c0be0fa8ba0b/version/1671456189/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/ia856bb2a3992f10e/version/1671456189/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/i7bf6d7c6f553c505/version/1671456189/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/ifaf4daec3cb4bcc9/version/1671456189/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/icd64c5c4e72d1faf/version/1671456189/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/i4dfd307f60a0b3d6/version/1671456189/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/i3d2f627f74b013bd/version/1671456189/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/i9554da5f2b1190ff/version/1671456189/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/i6d2a802716d601e4/version/1671456189/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/i9b69313b88141001/version/1671456189/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/i7898ff18e38bdf81/version/1671456189/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/i085526cbcda24fcb/version/1671456189/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/i232444c3e41e9e57/version/1671456189/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/ifd010bbc8953f7ad/version/1671456189/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=2048x2048:format=jpg/path/sd028704db5322c2c/image/ic13eca59a70dcc59/version/1671456189/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=2048x2048:format=jpg/path/sd028704db5322c2c/image/ifa84e98004d02764/version/1672219437/image.jpg"
+          ]
+        }
+      ]
     },
     "jaarprogramma": {
       "title": "JAARPROGRAMMA",
@@ -225,16 +415,98 @@
       ],
       "images": [
         "https://image.jimcdn.com/app/cms/image/transf/dimension=229x10000:format=jpg/path/sd028704db5322c2c/image/i9d8ec56e9cce19dd/version/1788465911/image.jpg",
-        "https://image.jimcdn.com/app/cms/image/transf/dimension=229x10000:format=jpg/path/sd028704db5322c2c/image/i2167bfbadc0cc996/version/1788465970/image.jpg",
-        "https://image.jimcdn.com/app/cms/image/transf/dimension=229x10000:format=jpg/path/sd028704db5322c2c/image/if4c64214ab4d5b05/version/1788465997/image.jpg",
-        "https://image.jimcdn.com/app/cms/image/transf/dimension=320x10000:format=jpg/path/sd028704db5322c2c/image/i9d8ec56e9cce19dd/version/1788465911/image.jpg",
         "https://image.jimcdn.com/app/cms/image/transf/dimension=458x10000:format=jpg/path/sd028704db5322c2c/image/i9d8ec56e9cce19dd/version/1788465911/image.jpg",
-        "https://image.jimcdn.com/app/cms/image/transf/dimension=320x10000:format=jpg/path/sd028704db5322c2c/image/i2167bfbadc0cc996/version/1788465970/image.jpg",
+        "https://image.jimcdn.com/app/cms/image/transf/dimension=229x10000:format=jpg/path/sd028704db5322c2c/image/i2167bfbadc0cc996/version/1788465970/image.jpg",
         "https://image.jimcdn.com/app/cms/image/transf/dimension=458x10000:format=jpg/path/sd028704db5322c2c/image/i2167bfbadc0cc996/version/1788465970/image.jpg",
-        "https://image.jimcdn.com/app/cms/image/transf/dimension=320x10000:format=jpg/path/sd028704db5322c2c/image/if4c64214ab4d5b05/version/1788465997/image.jpg",
-        "https://image.jimcdn.com/app/cms/image/transf/dimension=458x10000:format=jpg/path/sd028704db5322c2c/image/if4c64214ab4d5b05/version/1788465997/image.jpg"
+        "https://image.jimcdn.com/app/cms/image/transf/dimension=229x10000:format=jpg/path/sd028704db5322c2c/image/if4c64214ab4d5b05/version/1788465997/image.jpg",
+        "https://image.jimcdn.com/app/cms/image/transf/dimension=458x10000:format=jpg/path/sd028704db5322c2c/image/if4c64214ab4d5b05/version/1788465997/image.jpg",
+        "https://image.jimcdn.com/app/cms/image/transf/dimension=320x10000:format=jpg/path/sd028704db5322c2c/image/i9d8ec56e9cce19dd/version/1788465911/image.jpg",
+        "https://image.jimcdn.com/app/cms/image/transf/dimension=320x10000:format=jpg/path/sd028704db5322c2c/image/i2167bfbadc0cc996/version/1788465970/image.jpg",
+        "https://image.jimcdn.com/app/cms/image/transf/dimension=320x10000:format=jpg/path/sd028704db5322c2c/image/if4c64214ab4d5b05/version/1788465997/image.jpg"
       ],
-      "links": []
+      "links": [],
+      "groups": [
+        {
+          "title": "Programma seizoen 2026-2027.",
+          "blocks": [
+            "Fotoclub De sprengen.",
+            "Clubavonden:",
+            "Iedere derde dinsdag van de maandag in De Heerd vanaf 19:30 uur.",
+            "Programma: afspraken vorige clubavond, lopende zaken, maandfoto’s bespreken.",
+            "15 september 2026",
+            "20 oktober 2026",
+            "17 november 2026",
+            "15 december 2026",
+            "19 januari 2027",
+            "16 februari 2027",
+            "16 maart 2027",
+            "20 april 2027",
+            "18 mei 2027",
+            "Op 16 februari is de jaarvergadering met jaarverslag en jaarrekening en bestuursverkiezing",
+            "Op 29 september hebben we een dag met leerlingen van de Noordgouw school in het kader van 850 jaar Heerde.",
+            "18 mei is de laatste clubavond met de presentatie van de estafette foto’s en afsluitend een drankje en hapje.",
+            "Dit seizoen is er ook weer een mentoraat door Theo Bijker.",
+            "5x mentoravond:",
+            "Dinsdagavond van 19.30-22.00 uur in de Lounge bij de Heerd.",
+            "29 September 2026",
+            "03 November 2026",
+            "12 Januari 2027",
+            "02 Maart 2027",
+            "11 Mei 2027"
+          ],
+          "images": [
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=229x10000:format=jpg/path/sd028704db5322c2c/image/i9d8ec56e9cce19dd/version/1788465911/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=458x10000:format=jpg/path/sd028704db5322c2c/image/i9d8ec56e9cce19dd/version/1788465911/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=229x10000:format=jpg/path/sd028704db5322c2c/image/i2167bfbadc0cc996/version/1788465970/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=458x10000:format=jpg/path/sd028704db5322c2c/image/i2167bfbadc0cc996/version/1788465970/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=229x10000:format=jpg/path/sd028704db5322c2c/image/if4c64214ab4d5b05/version/1788465997/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=458x10000:format=jpg/path/sd028704db5322c2c/image/if4c64214ab4d5b05/version/1788465997/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=320x10000:format=jpg/path/sd028704db5322c2c/image/i9d8ec56e9cce19dd/version/1788465911/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=320x10000:format=jpg/path/sd028704db5322c2c/image/i2167bfbadc0cc996/version/1788465970/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=320x10000:format=jpg/path/sd028704db5322c2c/image/if4c64214ab4d5b05/version/1788465997/image.jpg"
+          ]
+        },
+        {
+          "title": "Programma seizoen 2026-2027.",
+          "blocks": [
+            "Fotoclub De sprengen.",
+            "Clubavonden:",
+            "Iedere derde dinsdag van de maandag in De Heerd vanaf 19:30 uur.",
+            "Programma: afspraken vorige clubavond, lopende zaken, maandfoto’s bespreken.",
+            "15 september 2026",
+            "20 oktober 2026",
+            "17 november 2026",
+            "15 december 2026",
+            "19 januari 2027",
+            "16 februari 2027",
+            "16 maart 2027",
+            "20 april 2027",
+            "18 mei 2027",
+            "Op 16 februari is de jaarvergadering met jaarverslag en jaarrekening en bestuursverkiezing",
+            "Op 29 september hebben we een dag met leerlingen van de Noordgouw school in het kader van 850 jaar Heerde.",
+            "18 mei is de laatste clubavond met de presentatie van de estafette foto’s en afsluitend een drankje en hapje.",
+            "Dit seizoen is er ook weer een mentoraat door Theo Bijker.",
+            "5x mentoravond:",
+            "Dinsdagavond van 19.30-22.00 uur in de Lounge bij de Heerd.",
+            "29 September 2026",
+            "03 November 2026",
+            "12 Januari 2027",
+            "02 Maart 2027",
+            "11 Mei 2027"
+          ],
+          "images": [
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=229x10000:format=jpg/path/sd028704db5322c2c/image/i9d8ec56e9cce19dd/version/1788465911/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=458x10000:format=jpg/path/sd028704db5322c2c/image/i9d8ec56e9cce19dd/version/1788465911/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=320x10000:format=jpg/path/sd028704db5322c2c/image/i9d8ec56e9cce19dd/version/1788465911/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=229x10000:format=jpg/path/sd028704db5322c2c/image/i2167bfbadc0cc996/version/1788465970/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=458x10000:format=jpg/path/sd028704db5322c2c/image/i2167bfbadc0cc996/version/1788465970/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=320x10000:format=jpg/path/sd028704db5322c2c/image/i2167bfbadc0cc996/version/1788465970/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=229x10000:format=jpg/path/sd028704db5322c2c/image/if4c64214ab4d5b05/version/1788465997/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=458x10000:format=jpg/path/sd028704db5322c2c/image/if4c64214ab4d5b05/version/1788465997/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=320x10000:format=jpg/path/sd028704db5322c2c/image/if4c64214ab4d5b05/version/1788465997/image.jpg"
+          ]
+        }
+      ]
     },
     "fotos": {
       "title": "Foto's",
@@ -361,7 +633,63 @@
         "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/ifa31128c1d07b135/version/1739181007/image.jpg",
         "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/i0c42329e124935ad/version/1739181007/image.jpg"
       ],
-      "links": []
+      "links": [],
+      "groups": [
+        {
+          "title": "Fotoexpositie",
+          "blocks": [],
+          "images": [
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=1920x400:format=jpg/path/sd028704db5322c2c/image/i42c2c70dd8242d6e/version/1739181006/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=1920x400:format=jpg/path/sd028704db5322c2c/image/i3e3e1d3baa7dd5fa/version/1739181006/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=1920x400:format=jpg/path/sd028704db5322c2c/image/ie47a2ae778240e10/version/1739181006/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=1920x400:format=jpg/path/sd028704db5322c2c/image/i68a3856f1aaa27b8/version/1739181006/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=1920x400:format=jpg/path/sd028704db5322c2c/image/i3db97abd47fd275e/version/1739181007/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=1920x400:format=jpg/path/sd028704db5322c2c/image/id68b31e4a378a9d3/version/1739181007/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=1920x400:format=jpg/path/sd028704db5322c2c/image/ic2f743e36969270d/version/1739181007/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=1920x400:format=jpg/path/sd028704db5322c2c/image/i6d4ebea1db844f75/version/1739181007/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=1920x400:format=jpg/path/sd028704db5322c2c/image/i25859b02ed3405ad/version/1739181007/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=1920x400:format=jpg/path/sd028704db5322c2c/image/i4eea02b29aeca930/version/1739181007/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=1920x400:format=jpg/path/sd028704db5322c2c/image/ib194e8e0ff0e88ae/version/1739181007/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=1920x400:format=jpg/path/sd028704db5322c2c/image/i80ccb5d8aa17c36d/version/1739181007/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=1920x400:format=jpg/path/sd028704db5322c2c/image/icb6d0a79f024b1ca/version/1739181007/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=1920x400:format=jpg/path/sd028704db5322c2c/image/i52314137804b1807/version/1739181007/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=1920x400:format=jpg/path/sd028704db5322c2c/image/i9f324085169b8691/version/1739181007/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=1920x400:format=jpg/path/sd028704db5322c2c/image/i13b19d9d5b569c6e/version/1739181007/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=1920x400:format=jpg/path/sd028704db5322c2c/image/i0d68920d247a7da6/version/1739181007/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=1920x400:format=jpg/path/sd028704db5322c2c/image/id7dfbbed9282b2aa/version/1739181007/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=1920x400:format=jpg/path/sd028704db5322c2c/image/ibbe26a49a2dc8971/version/1739181007/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=1920x400:format=jpg/path/sd028704db5322c2c/image/i616b2b1cb42ac607/version/1739181007/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=1920x400:format=jpg/path/sd028704db5322c2c/image/idd9cacd8a5d74e8f/version/1739181007/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=1920x400:format=jpg/path/sd028704db5322c2c/image/ieb7124e7ca2e47be/version/1739181007/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=1920x400:format=jpg/path/sd028704db5322c2c/image/ifa31128c1d07b135/version/1739181007/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=1920x400:format=jpg/path/sd028704db5322c2c/image/i0c42329e124935ad/version/1739181007/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/i42c2c70dd8242d6e/version/1739181006/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/i3e3e1d3baa7dd5fa/version/1739181006/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/ie47a2ae778240e10/version/1739181006/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/i68a3856f1aaa27b8/version/1739181006/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/i3db97abd47fd275e/version/1739181007/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/id68b31e4a378a9d3/version/1739181007/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/ic2f743e36969270d/version/1739181007/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/i6d4ebea1db844f75/version/1739181007/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/i25859b02ed3405ad/version/1739181007/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/i4eea02b29aeca930/version/1739181007/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/ib194e8e0ff0e88ae/version/1739181007/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/i80ccb5d8aa17c36d/version/1739181007/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/icb6d0a79f024b1ca/version/1739181007/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/i52314137804b1807/version/1739181007/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/i9f324085169b8691/version/1739181007/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/i13b19d9d5b569c6e/version/1739181007/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/i0d68920d247a7da6/version/1739181007/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/id7dfbbed9282b2aa/version/1739181007/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/ibbe26a49a2dc8971/version/1739181007/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/i616b2b1cb42ac607/version/1739181007/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/idd9cacd8a5d74e8f/version/1739181007/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/ieb7124e7ca2e47be/version/1739181007/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/ifa31128c1d07b135/version/1739181007/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/i0c42329e124935ad/version/1739181007/image.jpg"
+          ]
+        }
+      ]
     },
     "contact": {
       "title": "BESTUUR FOTOCLUB DE SPRENGEN",
@@ -470,10 +798,10 @@
         "Thema \"Herfst\"",
         "Maandfoto's september 2022",
         "Thema: Weer",
+        "Klik op de foto voor groter beeld.",
         "Maandfoto's mei 2022",
         "Thema: beweging in sport.",
-        "Maandfoto's april 2022",
-        "Thema: Klinkers"
+        "Maandfoto's april 2022"
       ],
       "images": [
         "https://image.jimcdn.com/app/cms/image/transf/dimension=1920x400:format=jpg/path/sd028704db5322c2c/image/idb189f641d790698/version/1797283486/1-500-sec-iso4000-60mm-f6-7.jpg",
@@ -641,7 +969,8 @@
         {
           "title": "Maandfoto november 2026",
           "blocks": [
-            "thema: \"Monochroom\""
+            "thema: \"Monochroom\"",
+            "Tik op de foto voor een groter beeld"
           ],
           "images": [
             "https://image.jimcdn.com/app/cms/image/transf/dimension=1920x400:format=jpg/path/sd028704db5322c2c/image/ifc368bbb84a37546/version/1794830012/image.jpg",
@@ -685,7 +1014,8 @@
         {
           "title": "Maandfoto oktober 2026",
           "blocks": [
-            "thema: \"Hard zacht\""
+            "thema: \"Hard zacht\"",
+            "Tik op de foto voor een groter beeld"
           ],
           "images": [
             "https://image.jimcdn.com/app/cms/image/transf/dimension=1920x400:format=jpg/path/sd028704db5322c2c/image/i1c7a8c92805d4070/version/1792404846/image.jpg",
@@ -713,7 +1043,8 @@
         {
           "title": "Maandfoto september 2026",
           "blocks": [
-            "thema: \"drie\""
+            "thema: \"drie\"",
+            "Tik op de foto voor een groter beeld"
           ],
           "images": [
             "https://image.jimcdn.com/app/cms/image/transf/dimension=1920x400:format=jpg/path/sd028704db5322c2c/image/i57c79f6f436c5e3f/version/1789453156/image.jpg",
@@ -749,7 +1080,8 @@
         {
           "title": "Maandfoto mei 2026",
           "blocks": [
-            "thema: \"licht\""
+            "thema: \"licht\"",
+            "Tik op de foto voor een groter beeld"
           ],
           "images": [
             "https://image.jimcdn.com/app/cms/image/transf/dimension=1920x400:format=jpg/path/sd028704db5322c2c/image/i60dc3202c559f3fa/version/1779092177/image.jpg",
@@ -779,7 +1111,8 @@
         {
           "title": "Maandfoto maart 2026",
           "blocks": [
-            "thema: \"portret\""
+            "thema: \"portret\"",
+            "Tik op de foto voor een groter beeld"
           ],
           "images": [
             "https://image.jimcdn.com/app/cms/image/transf/dimension=1920x400:format=jpg/path/sd028704db5322c2c/image/i4219b275e0757b21/version/1773648601/image.jpg",
@@ -803,7 +1136,8 @@
         {
           "title": "Maandfoto februari 2026",
           "blocks": [
-            "thema: \"rook\""
+            "thema: \"rook\"",
+            "Tik op de foto voor een groter beeld"
           ],
           "images": [
             "https://image.jimcdn.com/app/cms/image/transf/dimension=1920x400:format=png/path/sd028704db5322c2c/image/i39d911020639d2ac/version/1771232574/image.png",
@@ -829,7 +1163,8 @@
         {
           "title": "Maandfoto januari 2026",
           "blocks": [
-            "thema: \"landschap\""
+            "thema: \"landschap\"",
+            "Tik op de foto voor een groter beeld"
           ],
           "images": [
             "https://image.jimcdn.com/app/cms/image/transf/dimension=1920x400:format=jpg/path/sd028704db5322c2c/image/ib7c716f9cab549f1/version/1768759397/image.jpg",
@@ -867,7 +1202,8 @@
         {
           "title": "Maandfoto december 2025",
           "blocks": [
-            "thema: \"straatfotografie\""
+            "thema: \"straatfotografie\"",
+            "Tik op de foto voor een groter beeld"
           ],
           "images": [
             "https://image.jimcdn.com/app/cms/image/transf/dimension=1920x400:format=jpg/path/sd028704db5322c2c/image/i27aabfd2ea28a1b8/version/1765825564/image.jpg",
@@ -896,7 +1232,8 @@
         {
           "title": "Maandfoto oktober 2025",
           "blocks": [
-            "thema: \"verloren\""
+            "thema: \"verloren\"",
+            "Tik op de foto voor een groter beeld"
           ],
           "images": [
             "https://image.jimcdn.com/app/cms/image/transf/dimension=1920x400:format=jpg/path/sd028704db5322c2c/image/ib7a704caa60620ad/version/1760893684/image.jpg",
@@ -925,7 +1262,8 @@
         {
           "title": "Maandfoto september 2025",
           "blocks": [
-            "thema: \"cirkel\""
+            "thema: \"cirkel\"",
+            "Tik op de foto voor een groter beeld"
           ],
           "images": [
             "https://image.jimcdn.com/app/cms/image/transf/dimension=1920x400:format=jpg/path/sd028704db5322c2c/image/iea60b10a0713743e/version/1757848541/image.jpg",
@@ -951,7 +1289,8 @@
         {
           "title": "Maandfoto mei 2025",
           "blocks": [
-            "thema: \"minimalistisch\""
+            "thema: \"minimalistisch\"",
+            "Tik op de foto voor een groter beeld"
           ],
           "images": [
             "https://image.jimcdn.com/app/cms/image/transf/dimension=1920x400:format=jpg/path/sd028704db5322c2c/image/i86c4a7809ccf2511/version/1747723653/image.jpg",
@@ -983,7 +1322,8 @@
         {
           "title": "Maandfoto april 2025",
           "blocks": [
-            "thema: \"boom\""
+            "thema: \"boom\"",
+            "Tik op de foto voor een groter beeld"
           ],
           "images": [
             "https://image.jimcdn.com/app/cms/image/transf/dimension=1920x400:format=jpg/path/sd028704db5322c2c/image/ida40019915a2c2c0/version/1744543439/image.jpg",
@@ -1019,7 +1359,8 @@
         {
           "title": "Maandfoto maart 2025",
           "blocks": [
-            "thema: \"scherp/onscherp\""
+            "thema: \"scherp/onscherp\"",
+            "Tik op de foto voor een groter beeld"
           ],
           "images": [
             "https://image.jimcdn.com/app/cms/image/transf/dimension=1920x400:format=jpg/path/sd028704db5322c2c/image/i7d334fea512eb07e/version/1742282899/image.jpg",
@@ -1062,7 +1403,8 @@
         {
           "title": "Maandfoto februari 2025",
           "blocks": [
-            "thema: \"lijnen\""
+            "thema: \"lijnen\"",
+            "Tik op de foto voor een groter beeld"
           ],
           "images": [
             "https://image.jimcdn.com/app/cms/image/transf/dimension=1920x400:format=jpg/path/sd028704db5322c2c/image/i4d09c3bcaa0f592c/version/1739780750/image.jpg",
@@ -1103,7 +1445,8 @@
         {
           "title": "Maandfoto januari 2025",
           "blocks": [
-            "thema: \"lekker eten\""
+            "thema: \"lekker eten\"",
+            "Tik op de foto voor een groter beeld"
           ],
           "images": [
             "https://image.jimcdn.com/app/cms/image/transf/dimension=1920x400:format=jpg/path/sd028704db5322c2c/image/i6076200178fa8800/version/1737457776/image.jpg",
@@ -1127,7 +1470,8 @@
         {
           "title": "Maandfoto december 2024",
           "blocks": [
-            "thema: \"werk\""
+            "thema: \"werk\"",
+            "Tik op de foto voor een groter beeld"
           ],
           "images": [
             "https://image.jimcdn.com/app/cms/image/transf/dimension=1920x400:format=jpg/path/sd028704db5322c2c/image/ibbcada8b65c40c9a/version/1734336827/image.jpg",
@@ -1155,7 +1499,8 @@
         {
           "title": "Maandfoto november 2024",
           "blocks": [
-            "thema: \"oude ambachten\""
+            "thema: \"oude ambachten\"",
+            "Tik op de foto voor een groter beeld"
           ],
           "images": [
             "https://image.jimcdn.com/app/cms/image/transf/dimension=1920x400:format=jpg/path/sd028704db5322c2c/image/i761190ae11ca9174/version/1731956834/image.jpg",
@@ -1195,7 +1540,8 @@
         {
           "title": "maandfoto's september 2024",
           "blocks": [
-            "thema \"hitte\""
+            "thema \"hitte\"",
+            "Tik op de foto voor een groter beeld"
           ],
           "images": [
             "https://image.jimcdn.com/app/cms/image/transf/dimension=1920x400:format=jpg/path/sd028704db5322c2c/image/i631c55f767671b7e/version/1726514046/image.jpg",
@@ -1225,7 +1571,8 @@
         {
           "title": "maandfoto's april 2024",
           "blocks": [
-            "thema \"vlekken\""
+            "thema \"vlekken\"",
+            "Tik op de foto voor een groter beeld"
           ],
           "images": [
             "https://image.jimcdn.com/app/cms/image/transf/dimension=1920x400:format=jpg/path/sd028704db5322c2c/image/idadb3dfade030edd/version/1713182948/image.jpg",
@@ -1253,7 +1600,8 @@
         {
           "title": "maandfoto's maart 2024",
           "blocks": [
-            "thema \"zwart/wit"
+            "thema \"zwart/wit",
+            "Tik op de foto voor een groter beeld"
           ],
           "images": [
             "https://image.jimcdn.com/app/cms/image/transf/dimension=1920x400:format=jpg/path/sd028704db5322c2c/image/i50d901d27654c8b0/version/1710626355/image.jpg",
@@ -1295,7 +1643,8 @@
         {
           "title": "maandfoto's februari 2024",
           "blocks": [
-            "Thema \"regen\""
+            "Thema \"regen\"",
+            "Tik op de foto voor een groter beeld"
           ],
           "images": [
             "https://image.jimcdn.com/app/cms/image/transf/dimension=1920x400:format=jpg/path/sd028704db5322c2c/image/i049712b662d8abc2/version/1708256835/image.jpg",
@@ -1326,7 +1675,8 @@
         {
           "title": "maandfoto's januari 2024",
           "blocks": [
-            "Thema \"abstract\""
+            "Thema \"abstract\"",
+            "Tik op de foto voor een groter beeld"
           ],
           "images": [
             "https://image.jimcdn.com/app/cms/image/transf/dimension=1920x400:format=jpg/path/sd028704db5322c2c/image/if925ace84c8fb692/version/1705241563/image.jpg",
@@ -1440,7 +1790,8 @@
         {
           "title": "Maandfoto's oktober 2023",
           "blocks": [
-            "Thema \"Fiets\""
+            "Thema \"Fiets\"",
+            "klik op de foto voor groter beeld ."
           ],
           "images": [
             "https://image.jimcdn.com/app/cms/image/transf/dimension=682x2048:format=jpg/path/sd028704db5322c2c/image/ic3ff5eef5b00e15d/version/1697617091/image.jpg",
@@ -1476,7 +1827,8 @@
         {
           "title": "Maandfoto's september 2023",
           "blocks": [
-            "Thema \"Selfie\""
+            "Thema \"Selfie\"",
+            "klik op de foto voor groter beeld ."
           ],
           "images": [
             "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/ic325f3b984c892af/version/1695021313/image.jpg",
@@ -1509,7 +1861,8 @@
         {
           "title": "Maandfoto's mei 2023",
           "blocks": [
-            "Thema \"Velden\""
+            "Thema \"Velden\"",
+            "klik op de foto voor groter beeld ."
           ],
           "images": [
             "https://image.jimcdn.com/app/cms/image/transf/dimension=682x2048:format=jpg/path/sd028704db5322c2c/image/i04fdc8f7ab936837/version/1683873831/image.jpg",
@@ -1556,7 +1909,8 @@
         {
           "title": "Maandfoto's maart 2023",
           "blocks": [
-            "Thema \"Jong fris groen\""
+            "Thema \"Jong fris groen\"",
+            "klik op de foto voor groter beeld."
           ],
           "images": [
             "https://image.jimcdn.com/app/cms/image/transf/dimension=682x2048:format=jpg/path/sd028704db5322c2c/image/i8e10b14eabb19805/version/1679378900/image.jpg",
@@ -1584,7 +1938,8 @@
         {
           "title": "Maandfoto's februari2023",
           "blocks": [
-            "Thema \"Golven\""
+            "Thema \"Golven\"",
+            "klik op de foto voor groter beeld."
           ],
           "images": [
             "https://image.jimcdn.com/app/cms/image/transf/dimension=682x2048:format=jpg/path/sd028704db5322c2c/image/i3f6dd549e2c28c4d/version/1676886757/image.jpg",
@@ -1616,7 +1971,8 @@
         {
           "title": "Maandfoto's januari 2023",
           "blocks": [
-            "Thema \"WERK\""
+            "Thema \"WERK\"",
+            "klik op de foto voor groter beeld."
           ],
           "images": [
             "https://image.jimcdn.com/app/cms/image/transf/dimension=682x2048:format=jpg/path/sd028704db5322c2c/image/id22a6d5b41e31ead/version/1673789973/image.jpg",
@@ -1640,7 +1996,8 @@
         {
           "title": "Maandfoto's december 2022",
           "blocks": [
-            "Thema \"ROOD\""
+            "Thema \"ROOD\"",
+            "klik op de foto voor groter beeld."
           ],
           "images": [
             "https://image.jimcdn.com/app/cms/image/transf/dimension=1920x400:format=jpg/path/sd028704db5322c2c/image/i806f0808097e2521/version/1704237383/image.jpg",
@@ -1674,7 +2031,8 @@
         {
           "title": "Maandfoto's november 2022",
           "blocks": [
-            "Thema \"Brug\""
+            "Thema \"Brug\"",
+            "klik op de foto voor groter beeld."
           ],
           "images": [
             "https://image.jimcdn.com/app/cms/image/transf/dimension=682x2048:format=jpg/path/sd028704db5322c2c/image/i951d0ad74ace1460/version/1668413675/image.jpg",
@@ -1708,7 +2066,8 @@
         {
           "title": "Maandfoto's oktober 2022",
           "blocks": [
-            "Thema \"Herfst\""
+            "Thema \"Herfst\"",
+            "klik op de foto voor groter beeld."
           ],
           "images": [
             "https://image.jimcdn.com/app/cms/image/transf/dimension=682x2048:format=jpg/path/sd028704db5322c2c/image/ie0f5065d24f23742/version/1666183245/image.jpg",
@@ -1745,7 +2104,8 @@
         {
           "title": "Maandfoto's september 2022",
           "blocks": [
-            "Thema: Weer"
+            "Thema: Weer",
+            "Klik op de foto voor groter beeld."
           ],
           "images": [
             "https://image.jimcdn.com/app/cms/image/transf/dimension=682x2048:format=jpg/path/sd028704db5322c2c/image/i2f58ad26e591cba9/version/1663401473/image.jpg",
@@ -1785,7 +2145,8 @@
         {
           "title": "Maandfoto's mei 2022",
           "blocks": [
-            "Thema: beweging in sport."
+            "Thema: beweging in sport.",
+            "Klik op de foto voor groter beeld."
           ],
           "images": [
             "https://image.jimcdn.com/app/cms/image/transf/dimension=1920x400:format=jpg/path/sd028704db5322c2c/image/i30a74af20c6e78e7/version/1652391739/image.jpg",
@@ -1823,7 +2184,8 @@
         {
           "title": "Maandfoto's april 2022",
           "blocks": [
-            "Thema: Klinkers"
+            "Thema: Klinkers",
+            "Klik op de foto voor groter beeld."
           ],
           "images": [
             "https://image.jimcdn.com/app/cms/image/transf/dimension=1920x400:format=jpg/path/sd028704db5322c2c/image/ice3417ab167dd7d5/version/1650272436/image.jpg",
@@ -1853,7 +2215,8 @@
         {
           "title": "Maandfoto's maart 2022",
           "blocks": [
-            "Thema: Spiegel / spiegeling"
+            "Thema: Spiegel / spiegeling",
+            "Klik op de foto voor groter beeld."
           ],
           "images": [
             "https://image.jimcdn.com/app/cms/image/transf/dimension=1920x400:format=jpg/path/sd028704db5322c2c/image/i92c9efc0a70b2add/version/1647245372/image.jpg",
@@ -1916,6 +2279,7 @@
         "2022 - 2023",
         "2021 -2022",
         "2019 - 2020",
+        "Serie B",
         "2018 - 2019",
         "2017 - 2018",
         "2015 - 2016"
@@ -2071,7 +2435,7 @@
           ]
         },
         {
-          "title": "2025-2026 · serie B",
+          "title": "serie B",
           "blocks": [],
           "images": [
             "https://image.jimcdn.com/app/cms/image/transf/dimension=150x150:mode=crop:format=jpg/path/sd028704db5322c2c/image/i8dcf20b7112b8f0f/version/1781337708/image.jpg",
@@ -2095,7 +2459,7 @@
           ]
         },
         {
-          "title": "2025-2026 · serie C",
+          "title": "serie C",
           "blocks": [],
           "images": [
             "https://image.jimcdn.com/app/cms/image/transf/dimension=150x150:mode=crop:format=jpg/path/sd028704db5322c2c/image/id168c02c309a89e2/version/1781337758/image.jpg",
@@ -2120,7 +2484,9 @@
         },
         {
           "title": "2024-2025",
-          "blocks": [],
+          "blocks": [
+            "serie A"
+          ],
           "images": [
             "https://image.jimcdn.com/app/cms/image/transf/dimension=150x150:mode=crop:format=jpg/path/sd028704db5322c2c/image/i29def3730f9f7e09/version/1781337249/image.jpg",
             "https://image.jimcdn.com/app/cms/image/transf/dimension=150x150:mode=crop:format=jpg/path/sd028704db5322c2c/image/i80f5cebcc5239849/version/1781337249/image.jpg",
@@ -2139,7 +2505,13 @@
             "https://image.jimcdn.com/app/cms/image/transf/dimension=2048x2048:format=jpg/path/sd028704db5322c2c/image/i5af64678f958369a/version/1781337249/image.jpg",
             "https://image.jimcdn.com/app/cms/image/transf/dimension=2048x2048:format=jpg/path/sd028704db5322c2c/image/i93a1e3e40eeb9946/version/1781337249/image.jpg",
             "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/i7d879aa7f56d6326/version/1781337249/image.jpg",
-            "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/ibfd1590319c92e33/version/1781337249/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/ibfd1590319c92e33/version/1781337249/image.jpg"
+          ]
+        },
+        {
+          "title": "serie B",
+          "blocks": [],
+          "images": [
             "https://image.jimcdn.com/app/cms/image/transf/dimension=150x150:mode=crop:format=jpg/path/sd028704db5322c2c/image/ib0a801b0ac25c719/version/1781337270/image.jpg",
             "https://image.jimcdn.com/app/cms/image/transf/dimension=150x150:mode=crop:format=jpg/path/sd028704db5322c2c/image/i391607651bbbd630/version/1781337270/image.jpg",
             "https://image.jimcdn.com/app/cms/image/transf/dimension=150x150:mode=crop:format=jpg/path/sd028704db5322c2c/image/id10675a9032d5dba/version/1781337270/image.jpg",
@@ -2157,7 +2529,13 @@
             "https://image.jimcdn.com/app/cms/image/transf/dimension=2048x2048:format=jpg/path/sd028704db5322c2c/image/ie99b2593d4d0545c/version/1781337270/image.jpg",
             "https://image.jimcdn.com/app/cms/image/transf/dimension=2048x2048:format=jpg/path/sd028704db5322c2c/image/ic09eb866ea91795f/version/1781337270/image.jpg",
             "https://image.jimcdn.com/app/cms/image/transf/dimension=2048x2048:format=jpg/path/sd028704db5322c2c/image/i81782ce80ea4bfb1/version/1781337270/image.jpg",
-            "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/i7a1edb6ec221c837/version/1781337270/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/i7a1edb6ec221c837/version/1781337270/image.jpg"
+          ]
+        },
+        {
+          "title": "serie C",
+          "blocks": [],
+          "images": [
             "https://image.jimcdn.com/app/cms/image/transf/dimension=150x150:mode=crop:format=jpg/path/sd028704db5322c2c/image/id28b6cc47aa030a3/version/1781337336/image.jpg",
             "https://image.jimcdn.com/app/cms/image/transf/dimension=150x150:mode=crop:format=jpg/path/sd028704db5322c2c/image/i2d77bcceb742cca5/version/1781337336/image.jpg",
             "https://image.jimcdn.com/app/cms/image/transf/dimension=150x150:mode=crop:format=jpg/path/sd028704db5322c2c/image/i1d9ff37b189a3233/version/1781337336/image.jpg",
@@ -2180,7 +2558,9 @@
         },
         {
           "title": "2023-2024",
-          "blocks": [],
+          "blocks": [
+            "serie A"
+          ],
           "images": [
             "https://image.jimcdn.com/app/cms/image/transf/dimension=150x150:mode=crop:format=jpg/path/sd028704db5322c2c/image/i7d332ac160abd6a5/version/1725402742/image.jpg",
             "https://image.jimcdn.com/app/cms/image/transf/dimension=150x150:mode=crop:format=jpg/path/sd028704db5322c2c/image/i0aee0505ff7243ff/version/1725402742/image.jpg",
@@ -2201,7 +2581,13 @@
             "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/i588cee49a35d34ff/version/1725402742/image.jpg",
             "https://image.jimcdn.com/app/cms/image/transf/dimension=2048x2048:format=jpg/path/sd028704db5322c2c/image/i9fabd649a60cf26c/version/1725402742/image.jpg",
             "https://image.jimcdn.com/app/cms/image/transf/dimension=2048x2048:format=jpg/path/sd028704db5322c2c/image/ie5b665cafd0acf50/version/1725402742/image.jpg",
-            "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/ic637e0d154abb125/version/1725402742/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/ic637e0d154abb125/version/1725402742/image.jpg"
+          ]
+        },
+        {
+          "title": "serie B",
+          "blocks": [],
+          "images": [
             "https://image.jimcdn.com/app/cms/image/transf/dimension=150x150:mode=crop:format=jpg/path/sd028704db5322c2c/image/i6ac3969413345d7a/version/1725402798/image.jpg",
             "https://image.jimcdn.com/app/cms/image/transf/dimension=150x150:mode=crop:format=jpg/path/sd028704db5322c2c/image/i2a308cc27412740f/version/1725402798/image.jpg",
             "https://image.jimcdn.com/app/cms/image/transf/dimension=150x150:mode=crop:format=jpg/path/sd028704db5322c2c/image/i2b766ce7e1148f40/version/1725402798/image.jpg",
@@ -2225,7 +2611,7 @@
           ]
         },
         {
-          "title": "2022 - 2023",
+          "title": "serie A",
           "blocks": [],
           "images": [
             "https://image.jimcdn.com/app/cms/image/transf/dimension=150x150:mode=crop:format=jpg/path/sd028704db5322c2c/image/i4448604f5cadbcc6/version/1683873207/image.jpg",
@@ -2247,7 +2633,13 @@
             "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/i027d61b41c5169eb/version/1683873207/image.jpg",
             "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/i7bd8f46441bc40f4/version/1683873207/image.jpg",
             "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/ibd3adf12ec1476b7/version/1683873207/image.jpg",
-            "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/i77e156310dc38325/version/1683873207/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/i77e156310dc38325/version/1683873207/image.jpg"
+          ]
+        },
+        {
+          "title": "serie B",
+          "blocks": [],
+          "images": [
             "https://image.jimcdn.com/app/cms/image/transf/dimension=150x150:mode=crop:format=jpg/path/sd028704db5322c2c/image/i14151b88cc364c33/version/1683873262/image.jpg",
             "https://image.jimcdn.com/app/cms/image/transf/dimension=150x150:mode=crop:format=jpg/path/sd028704db5322c2c/image/ibf892fd2b19a71f5/version/1683873262/image.jpg",
             "https://image.jimcdn.com/app/cms/image/transf/dimension=150x150:mode=crop:format=jpg/path/sd028704db5322c2c/image/id0d8fae6866131c5/version/1683873262/image.jpg",
@@ -2271,7 +2663,7 @@
           ]
         },
         {
-          "title": "2021 -2022",
+          "title": "serie A",
           "blocks": [],
           "images": [
             "https://image.jimcdn.com/app/cms/image/transf/dimension=150x150:mode=crop:format=jpg/path/sd028704db5322c2c/image/i3f6bdc68023bd4cd/version/1661942164/image.jpg",
@@ -2291,7 +2683,13 @@
             "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/ide7fdd5dc3b64433/version/1661942164/image.jpg",
             "https://image.jimcdn.com/app/cms/image/transf/dimension=2048x2048:format=jpg/path/sd028704db5322c2c/image/ice1ad0888d1662ae/version/1661942164/image.jpg",
             "https://image.jimcdn.com/app/cms/image/transf/dimension=2048x2048:format=jpg/path/sd028704db5322c2c/image/id0ae40d50bf7b281/version/1661942164/image.jpg",
-            "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/id94be1450f32e8ab/version/1661942164/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/id94be1450f32e8ab/version/1661942164/image.jpg"
+          ]
+        },
+        {
+          "title": "serie B",
+          "blocks": [],
+          "images": [
             "https://image.jimcdn.com/app/cms/image/transf/dimension=150x150:mode=crop:format=jpg/path/sd028704db5322c2c/image/i470d36519dcc1599/version/1661942208/image.jpg",
             "https://image.jimcdn.com/app/cms/image/transf/dimension=150x150:mode=crop:format=jpg/path/sd028704db5322c2c/image/i60f05d04d8b077e0/version/1661942208/image.jpg",
             "https://image.jimcdn.com/app/cms/image/transf/dimension=150x150:mode=crop:format=jpg/path/sd028704db5322c2c/image/i9afd4473af22a85e/version/1661942208/image.jpg",
@@ -2313,7 +2711,7 @@
           ]
         },
         {
-          "title": "2019 - 2020",
+          "title": "serie A",
           "blocks": [],
           "images": [
             "https://image.jimcdn.com/app/cms/image/transf/dimension=150x150:mode=crop:format=jpg/path/sd028704db5322c2c/image/i3a4430f5f97ddaea/version/1600252057/image.jpg",
@@ -2331,7 +2729,13 @@
             "https://image.jimcdn.com/app/cms/image/transf/dimension=2048x2048:format=jpg/path/sd028704db5322c2c/image/ib5556e89325bd1fe/version/1600252057/image.jpg",
             "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/ia8b99e5d1277b953/version/1600252057/image.jpg",
             "https://image.jimcdn.com/app/cms/image/transf/dimension=2048x2048:format=jpg/path/sd028704db5322c2c/image/i45846198419086ca/version/1600252057/image.jpg",
-            "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/icd7374bed0d8e6ac/version/1600252057/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/icd7374bed0d8e6ac/version/1600252057/image.jpg"
+          ]
+        },
+        {
+          "title": "Serie B",
+          "blocks": [],
+          "images": [
             "https://image.jimcdn.com/app/cms/image/transf/dimension=150x150:mode=crop:format=jpg/path/sd028704db5322c2c/image/i7c7a0dc9bbdf588d/version/1600252330/image.jpg",
             "https://image.jimcdn.com/app/cms/image/transf/dimension=150x150:mode=crop:format=jpg/path/sd028704db5322c2c/image/i3f041305c258dbd4/version/1600252330/image.jpg",
             "https://image.jimcdn.com/app/cms/image/transf/dimension=150x150:mode=crop:format=jpg/path/sd028704db5322c2c/image/ib9ab88d07c9ebb78/version/1600252330/image.jpg",
@@ -2351,7 +2755,7 @@
           ]
         },
         {
-          "title": "2018 - 2019",
+          "title": "serie A",
           "blocks": [],
           "images": [
             "https://image.jimcdn.com/app/cms/image/transf/dimension=150x150:mode=crop:format=jpg/path/sd028704db5322c2c/image/ifb40be8224a0bfac/version/1589120392/image.jpg",
@@ -2369,7 +2773,13 @@
             "https://image.jimcdn.com/app/cms/image/transf/dimension=2048x2048:format=jpg/path/sd028704db5322c2c/image/icb39a6c795435205/version/1589120392/image.jpg",
             "https://image.jimcdn.com/app/cms/image/transf/dimension=2048x2048:format=jpg/path/sd028704db5322c2c/image/i6253881a710bf2e7/version/1589120392/image.jpg",
             "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/i56609efeb0e2fd31/version/1589120392/image.jpg",
-            "https://image.jimcdn.com/app/cms/image/transf/dimension=2048x2048:format=jpg/path/sd028704db5322c2c/image/i45ba2cc0e0855cc4/version/1589120392/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=2048x2048:format=jpg/path/sd028704db5322c2c/image/i45ba2cc0e0855cc4/version/1589120392/image.jpg"
+          ]
+        },
+        {
+          "title": "Serie B",
+          "blocks": [],
+          "images": [
             "https://image.jimcdn.com/app/cms/image/transf/dimension=150x150:mode=crop:format=jpg/path/sd028704db5322c2c/image/iae588c141bb363b2/version/1589122147/image.jpg",
             "https://image.jimcdn.com/app/cms/image/transf/dimension=150x150:mode=crop:format=jpg:rotate=-90/path/sd028704db5322c2c/image/ifb18c7b662e266e5/version/1589122147/image.jpg",
             "https://image.jimcdn.com/app/cms/image/transf/dimension=150x150:mode=crop:format=jpg/path/sd028704db5322c2c/image/i75c24573dcfa1df2/version/1589122147/image.jpg",
@@ -2389,7 +2799,7 @@
           ]
         },
         {
-          "title": "2017 - 2018",
+          "title": "serie A",
           "blocks": [],
           "images": [
             "https://image.jimcdn.com/app/cms/image/transf/dimension=150x150:mode=crop:format=jpg/path/sd028704db5322c2c/image/ic37243f66e702ec8/version/1540837295/image.jpg",
@@ -2407,7 +2817,13 @@
             "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/id8d2cecee6a35b36/version/1540837302/image.jpg",
             "https://image.jimcdn.com/app/cms/image/transf/dimension=2048x2048:format=jpg/path/sd028704db5322c2c/image/i051f2ddf5096eda4/version/1540837302/image.jpg",
             "https://image.jimcdn.com/app/cms/image/transf/none/path/sd028704db5322c2c/image/if5ce0ca74227be38/version/1540837302/image.jpg",
-            "https://image.jimcdn.com/app/cms/image/transf/dimension=2048x2048:format=jpg/path/sd028704db5322c2c/image/i8df3b91ddfb36bd8/version/1540837303/image.jpg",
+            "https://image.jimcdn.com/app/cms/image/transf/dimension=2048x2048:format=jpg/path/sd028704db5322c2c/image/i8df3b91ddfb36bd8/version/1540837303/image.jpg"
+          ]
+        },
+        {
+          "title": "serie B",
+          "blocks": [],
+          "images": [
             "https://image.jimcdn.com/app/cms/image/transf/dimension=150x150:mode=crop:format=jpg/path/sd028704db5322c2c/image/id1b8e3cec5d5c196/version/1540837711/image.jpg",
             "https://image.jimcdn.com/app/cms/image/transf/dimension=150x150:mode=crop:format=jpg/path/sd028704db5322c2c/image/i4affee311c763bae/version/1540837711/image.jpg",
             "https://image.jimcdn.com/app/cms/image/transf/dimension=150x150:mode=crop:format=jpg/path/sd028704db5322c2c/image/ib98eec2d9ad97200/version/1540837711/image.jpg",
@@ -3036,6 +3452,5 @@
       ],
       "links": []
     }
-  },
-  "updated": "2026-12-27 12:24 UTC"
+  }
 }
