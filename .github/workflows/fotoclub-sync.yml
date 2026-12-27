@@ -1,4 +1,4 @@
-name: Fotoclub De Sprengen synchroniseren v1.5
+name: Fotoclub De Sprengen synchroniseren
 
 on:
   workflow_dispatch:
