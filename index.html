@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Fotoclub De Sprengen 1.5</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <meta name="theme-color" content="#123653">
+  <style>
+    :root {
+      --primary: #123653;
+      --accent: #18577e;
+      --accent-hover: #0e405f;
+      --bg: #edf4f8;
+      --card: #ffffff;
+      --text: #173650;
+      --muted: #567084;
+      --border: #dbe6ed;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font: 16px/1.5 system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    header, footer {
+      background: var(--primary);
+      color: white;
+      padding: 16px;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+    header img {
+      width: 82px;
+      height: auto;
+      background: white;
+      border-radius: 8px;
+      padding: 4px;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 1.4rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .version-badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 999px;
+      padding: 2px 8px;
+      letter-spacing: 0.02em;
+      vertical-align: middle;
+    }
+    header p { margin: 4px 0 0; opacity: 0.9; font-size: 0.95rem; }
+
+    nav {
+      display: flex;
+      gap: 8px;
+      background: #d9e9f2;
+      padding: 10px 14px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      white-space: nowrap;
+    }
+    button, .btn {
+      font: inherit;
+      cursor: pointer;
+      border: 0;
+      border-radius: 8px;
+      padding: 9px 14px;
+      background: white;
+      color: #163e5d;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s;
+    }
+    button:hover, .btn:hover { background: #eef6fa; }
+    button.active, .photo-button {
+      background: var(--accent);
+      color: white;
+    }
+    button.active:hover, .photo-button:hover {
+      background: var(--accent-hover);
+    }
+    .btn-small {
+      padding: 6px 10px;
+      font-size: 0.85rem;
+      background: #e6f1f8;
+      color: var(--text);
+      white-space: nowrap;
+    }
+    .btn-small:hover { background: #d0e6f3; }
+
+    main {
+      max-width: 920px;
+      margin: 22px auto;
+      padding: 0 15px;
+      min-height: 62vh;
+    }
+    .panel, .group {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 20px;
+      margin: 15px 0;
+      border: 1px solid var(--border);
+    }
+    .highlight-card {
+      background: linear-gradient(135deg, #123653, #18577e);
+      color: white;
+      border: 0;
+    }
+    .highlight-card h3 { margin: 0 0 8px; }
+    .highlight-card p { margin: 4px 0; }
+
+    .deadline-banner {
+      background: #fff7e6;
+      border: 1px solid #f0c36d;
+      color: #5c3c00;
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin: 12px 0;
+      font-size: 0.95rem;
+    }
+    .deadline-banner strong { color: #3d2700; }
+
+    .search-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .search-input {
+      flex: 1;
+      min-width: 220px;
+      padding: 11px 14px;
+      border: 1px solid #aabac6;
+      border-radius: 8px;
+      font: inherit;
+      background: white;
+      color: var(--text);
+    }
+    .search-result-card {
+      background: #f8fbfd;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+    .search-result-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 4px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .grid img {
+      width: 100%;
+      height: 160px;
+      object-fit: contain;
+      background: #f6f9fb;
+      border-radius: 8px;
+      cursor: zoom-in;
+      border: 1px solid var(--border);
+    }
+
+    .year-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .year-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .year-card h3 {
+      background: var(--accent);
+      color: white;
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin: 0 0 12px;
+    }
+    .event-row {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      border-bottom: 1px solid #e5edf3;
+      padding: 11px 0;
+    }
+    .event-row:last-child { border-bottom: 0; }
+    .event-date {
+      background: #e6f1f8;
+      border-radius: 8px;
+      padding: 8px;
+      min-width: 88px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .event-detail { flex: 1; }
+    .event-type { font-size: 0.82rem; color: var(--muted); }
+
+    .breadcrumbs {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .breadcrumbs a {
+      color: var(--accent);
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    dialog {
+      border: 0;
+      background: #101b27;
+      color: white;
+      max-width: 96vw;
+      max-height: 96vh;
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+    }
+    dialog::backdrop { background: rgba(0, 0, 0, 0.8); }
+    dialog img {
+      max-width: 88vw;
+      max-height: 76vh;
+      border-radius: 6px;
+      display: block;
+      margin: 10px auto;
+    }
+    .viewer-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.9rem;
+      margin-top: 30px;
+    }
+    footer .updated {
+      opacity: 0.75;
+      font-size: 0.8rem;
+      margin-top: 6px;
+    }
+
+    @media (max-width: 640px) {
+      .year-grid { grid-template-columns: 1fr; }
+      header img { width: 64px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="logo.jpg" alt="Logo Fotoclub De Sprengen">
+    <div>
+      <h1>Fotoclub De Sprengen <span class="version-badge">v1.5</span></h1>
+      <p>Samen beter fotograferen · Heerde</p>
+    </div>
+  </header>
+
+  <nav id="nav" aria-label="Hoofdnavigatie"></nav>
+
+  <main>
+    <div id="breadcrumbs" class="breadcrumbs"></div>
+    <h2 id="title">Welkom</h2>
+    <div id="content" class="panel">Websitegegevens laden...</div>
+  </main>
+
+  <footer>
+    <div>Fotoclub De Sprengen · Dorpshuis De Heerd, Heerde</div>
+    <div id="last-updated" class="updated"></div>
+  </footer>
+
+  <dialog id="viewer">
+    <div class="viewer-controls">
+      <button id="prev-img" type="button">← Vorige</button>
+      <span id="img-counter"></span>
+      <button id="next-img" type="button">Volgende →</button>
+      <button id="close" type="button">Sluiten ✕</button>
+    </div>
+    <img id="large" alt="Vergrote foto">
+  </dialog>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
