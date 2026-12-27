@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gecombineerd synchronisatiescript voor Fotoclub De Sprengen (v2.0)."""
+"""Gecombineerd synchronisatiescript voor Fotoclub De Sprengen (v2.1)."""
 import collections
 import datetime
 import html
@@ -26,6 +26,8 @@ ROOT_PAGES = {
     'estafette': '/foto-s/estafette-foto/',
     'ledenfotos': '/foto-s/fotopagina-s-leden/',
 }
+FIRST_THREE_KEYS = ('home', 'nieuws', 'activiteiten')
+
 SUB_PREFIX_BY_KEY = {
     'maandfoto': '/foto-s/maandfoto-s/',
     'estafette': '/foto-s/estafette-foto/',
@@ -56,21 +58,52 @@ IMAGE_HOSTS = (
     'jimcontent.com',
 )
 
-SKIP_IMG_TOKENS = ('logo', 'icon', 'favicon', 'sprite', 'placeholder', 'spinner', 'blank.')
-IMG_EXT_RE = re.compile(r'https://[^"\'<>\s()]+?\.(?:jpg|jpeg|png|webp)(?:\?[^"\'<>\s()]*)?', re.I)
+SKIP_IMG_TOKENS = (
+    'logo', 'icon', 'favicon', 'sprite', 'placeholder', 'spinner', 'blank.',
+    'header', 'footer', 'banner', 'avatar', 'badge', 'button', 'social',
+    'facebook', 'instagram', 'youtube', 'twitter', 'linkedin',
+)
+IMG_EXT_RE = re.compile(r'https://[^"'<>\s()]+?\.(?:jpg|jpeg|png|webp)(?:\?[^"'<>\s()]*)?', re.I)
+
 
 def is_allowed_host(host):
     if not host:
         return False
     return any(host == h or host.endswith('.' + h) for h in IMAGE_HOSTS)
 
+
 def canonical_image_key(url):
     parsed = urlparse(url)
     path = re.sub(r'/\d+x\d+/', '/', parsed.path.lower())
-    path = re.sub(r'/s[a-z0-9_-]+/', '/', path).rstrip('/')
+    path = re.sub(r'/s[a-z0-9_-]+(?=/|$)', '/', path)
+    path = re.sub(r'-(?:sm|md|lg|thumb|small|medium|large)(?=\.(?:jpg|jpeg|png|webp)$)', '', path)
+    path = re.sub(r'/+', '/', path).rstrip('/')
     return f'{parsed.hostname.lower()}{path}'
 
-def add_image(images, seen_keys, url):
+
+def _has_logo_hint(node):
+    if node is None:
+        return False
+    attrs_blob = ' '.join([
+        str(node.get('alt') or ''),
+        str(node.get('title') or ''),
+        str(node.get('aria-label') or ''),
+        ' '.join(node.get('class') or []) if isinstance(node.get('class'), list) else str(node.get('class') or ''),
+        str(node.get('id') or ''),
+    ]).lower()
+    if any(tok in attrs_blob for tok in ('logo', 'icon', 'favicon', 'sprite', 'sponsor', 'header', 'footer', 'nav')):
+        return True
+    try:
+        w = int(re.sub(r'\D', '', str(node.get('width') or ''))) if node.get('width') else 0
+        h = int(re.sub(r'\D', '', str(node.get('height') or ''))) if node.get('height') else 0
+        if (w and w <= 96) or (h and h <= 96):
+            return True
+    except ValueError:
+        pass
+    return False
+
+
+def add_image(images, seen_keys, url, extra_skip_keys=None):
     if not url:
         return
     url = html.unescape(url).strip()
@@ -85,13 +118,17 @@ def add_image(images, seen_keys, url):
     if any(tok in low for tok in SKIP_IMG_TOKENS):
         return
     ckey = canonical_image_key(url)
+    if extra_skip_keys and ckey in extra_skip_keys:
+        return
     if ckey not in seen_keys:
         seen_keys.add(ckey)
         images.append(url)
 
+
 def extract_year_range(text):
     m = re.search(r'\b(20\d{2}\s*[-–]\s*20\d{2})\b', text)
     return m.group(1).replace(' ', '') if m else None
+
 
 def is_group_heading(text):
     t = text.strip()
@@ -104,25 +141,52 @@ def is_group_heading(text):
         return True
     return False
 
-def extract_module_images(node, base_url):
+
+def extract_module_images(node, base_url, extra_skip_keys=None):
     imgs, seen_keys = [], set()
     for a in node.find_all('a', href=True):
+        if _has_logo_hint(a):
+            continue
         full_href = urljoin(base_url, a['href'])
         parsed = urlparse(full_href)
         if parsed.scheme == 'https' and is_allowed_host(parsed.hostname):
             if re.search(r'\.(?:jpg|jpeg|png|webp)(?:[?#]|$)', parsed.path, re.I):
-                add_image(imgs, seen_keys, full_href)
+                add_image(imgs, seen_keys, full_href, extra_skip_keys=extra_skip_keys)
     for img in node.find_all('img'):
+        if _has_logo_hint(img) or _has_logo_hint(img.parent):
+            continue
         for attr in ('data-original', 'data-src', 'data-image', 'data-url', 'src'):
             val = img.get(attr)
             if val:
-                add_image(imgs, seen_keys, urljoin(base_url, val))
+                add_image(imgs, seen_keys, urljoin(base_url, val), extra_skip_keys=extra_skip_keys)
                 break
     for m in IMG_EXT_RE.findall(str(node)):
-        add_image(imgs, seen_keys, m)
+        add_image(imgs, seen_keys, m, extra_skip_keys=extra_skip_keys)
     return imgs
 
-def scrape_page(session, url, allowed_sub_prefix=None, page_key=None):
+
+def extract_links(content_nodes, base_url):
+    links, seen = [], set()
+    for node in content_nodes:
+        if not node:
+            continue
+        for a in node.find_all('a', href=True):
+            href = urljoin(base_url, a['href']).strip()
+            parsed = urlparse(href)
+            if parsed.scheme not in ('http', 'https', 'mailto'):
+                continue
+            if re.search(r'\.(?:jpg|jpeg|png|webp)(?:[?#]|$)', parsed.path, re.I):
+                continue
+            text = re.sub(r'\s+', ' ', a.get_text(' ', strip=True)).strip()
+            key = (text.lower(), href.lower())
+            if key in seen:
+                continue
+            seen.add(key)
+            links.append({'text': text or href, 'href': href})
+    return links
+
+
+def scrape_page(session, url, allowed_sub_prefix=None, page_key=None, shared_menu_keys=None):
     r = session.get(url, timeout=25)
     r.raise_for_status()
     soup = BeautifulSoup(r.text, 'html.parser')
@@ -132,6 +196,10 @@ def scrape_page(session, url, allowed_sub_prefix=None, page_key=None):
     texts, seen_text_keys, images, seen_all_keys, sub_urls, groups = [], set(), [], set(), [], []
     current_group = None
     active_year = extract_year_range(title)
+
+    # Voor de eerste 3 menu's (home, nieuws, activiteiten):
+    # ontdubbel ook foto's/logo's die al in een eerder menu van deze 3 zijn verschenen.
+    cross_menu_keys = shared_menu_keys if page_key in FIRST_THREE_KEYS else None
 
     for node in content_nodes:
         if not node:
@@ -162,12 +230,16 @@ def scrape_page(session, url, allowed_sub_prefix=None, page_key=None):
                     if path.startswith(allowed_sub_prefix) and path != cur_path and full_href not in sub_urls:
                         sub_urls.append(full_href)
 
-        node_images = extract_module_images(node, r.url)
+        node_images = extract_module_images(node, r.url, extra_skip_keys=cross_menu_keys)
         unique_node_images = []
         for im in node_images:
             ck = canonical_image_key(im)
             if ck not in seen_all_keys:
+                if cross_menu_keys is not None and ck in cross_menu_keys:
+                    continue
                 seen_all_keys.add(ck)
+                if cross_menu_keys is not None:
+                    cross_menu_keys.add(ck)
                 images.append(im)
                 unique_node_images.append(im)
 
@@ -208,11 +280,9 @@ def scrape_page(session, url, allowed_sub_prefix=None, page_key=None):
     if with_images:
         groups = with_images
 
-    # Voor activiteiten: ontdubbel tekstregels extra streng
-    if page_key == 'activiteiten':
-        texts = list(dict.fromkeys(texts))
+    links = extract_links(content_nodes, r.url)
+    return title, texts, images, sub_urls, groups, links
 
-    return title, texts, images, sub_urls, groups
 
 def main():
     out_path = Path(__file__).with_name('site-content.json')
@@ -220,15 +290,24 @@ def main():
     pages = data.setdefault('pages', {})
 
     session = requests.Session()
-    session.headers['User-Agent'] = 'Mozilla/5.0 (compatible; FotoclubDeSprengenSync/10.0)'
+    session.headers['User-Agent'] = 'Mozilla/5.0 (compatible; FotoclubDeSprengenSync/2.1)'
 
+    shared_menu_keys = set()
     updated = 0
+
     for key, route in ROOT_PAGES.items():
         try:
             prefix = SUB_PREFIX_BY_KEY.get(key)
-            title, blocks, images, sub_urls, groups = scrape_page(
-                session, BASE + route, allowed_sub_prefix=prefix, page_key=key
+            title, blocks, images, sub_urls, groups, links = scrape_page(
+                session,
+                BASE + route,
+                allowed_sub_prefix=prefix,
+                page_key=key,
+                shared_menu_keys=shared_menu_keys,
             )
+
+            seen_page_img_keys = {canonical_image_key(im) for im in images}
+            seen_group_titles = {g['title'].strip().lower() for g in groups}
 
             if key in ('maandfoto', 'workshopfoto', 'estafette') and prefix:
                 seen_subs = set()
@@ -239,26 +318,37 @@ def main():
                         continue
                     seen_subs.add(sub_url)
                     try:
-                        sub_title, sub_blocks, sub_images, _, sub_groups = scrape_page(
+                        sub_title, sub_blocks, sub_images, _, sub_groups, _ = scrape_page(
                             session, sub_url, allowed_sub_prefix=None, page_key=key
                         )
-                        if sub_groups:
-                            groups.extend(sub_groups)
-                        elif sub_images:
-                            groups.append({
-                                'title': sub_title or sub_url.rstrip('/').split('/')[-1].replace('-', ' ').title(),
-                                'blocks': sub_blocks[:20],
-                                'images': sub_images[:120],
-                            })
-                    except Exception:
-                        pass
+                        for im in sub_images:
+                            ck = canonical_image_key(im)
+                            if ck not in seen_page_img_keys:
+                                seen_page_img_keys.add(ck)
+                                images.append(im)
+                        for sg in sub_groups:
+                            gkey = sg['title'].strip().lower()
+                            if gkey not in seen_group_titles:
+                                seen_group_titles.add(gkey)
+                                groups.append(sg)
+                        if not sub_groups and sub_images:
+                            stitle = sub_title or sub_url.rstrip('/').split('/')[-1].replace('-', ' ').title()
+                            if stitle.strip().lower() not in seen_group_titles:
+                                seen_group_titles.add(stitle.strip().lower())
+                                groups.append({
+                                    'title': stitle,
+                                    'blocks': sub_blocks[:20],
+                                    'images': sub_images[:120],
+                                })
+                    except Exception as sub_ex:
+                        print(f'[WAARSCHUWING] {key} subpagina {sub_url}: {sub_ex}', file=sys.stderr)
 
             if blocks or images or groups:
                 entry = {
                     'title': title or key.title(),
                     'blocks': blocks[:80],
                     'images': images[:120],
-                    'links': [],
+                    'links': links[:40],
                 }
                 if groups and key in ('maandfoto', 'workshopfoto', 'estafette'):
                     entry['groups'] = groups
@@ -271,9 +361,11 @@ def main():
     for name, slug in MEMBERS.items():
         key = f'member:{name}'
         try:
-            title, blocks, images, _, _ = scrape_page(session, f'{BASE}/foto-s/fotopagina-s-leden/{slug}/')
+            title, blocks, images, _, _, links = scrape_page(
+                session, f'{BASE}/foto-s/fotopagina-s-leden/{slug}/'
+            )
             if blocks or images:
-                pages[key] = {'title': name, 'blocks': blocks, 'images': images, 'links': []}
+                pages[key] = {'title': name, 'blocks': blocks, 'images': images, 'links': links[:40]}
                 updated += 1
                 print(f'[OK] {name}: {len(blocks)} regels, {len(images)} fotos')
         except Exception as ex:
@@ -282,6 +374,7 @@ def main():
     data['updated'] = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d %H:%M UTC')
     out_path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     print(f'Klaar! {updated} pagina’s bijgewerkt in {out_path.name}.')
+
 
 if __name__ == '__main__':
     main()
