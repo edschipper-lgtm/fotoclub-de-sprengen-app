@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gecombineerd synchronisatiescript voor Fotoclub De Sprengen (v1.8)."""
+"""Gecombineerd synchronisatiescript voor Fotoclub De Sprengen (v1.9)."""
 import collections
 import datetime
 import html
@@ -66,8 +66,9 @@ def is_allowed_host(host):
 
 def canonical_image_key(url):
     parsed = urlparse(url)
-    path = re.sub(r'/\d+x\d+/', '/', parsed.path.lower()).rstrip('/')
-    return f'{parsed.hostname}{path}'
+    path = re.sub(r'/\d+x\d+/', '/', parsed.path.lower())
+    path = re.sub(r'/s[a-z0-9_-]+/', '/', path).rstrip('/')
+    return f'{parsed.hostname.lower()}{path}'
 
 def add_image(images, seen_keys, url):
     if not url:
@@ -219,7 +220,7 @@ def main():
     pages = data.setdefault('pages', {})
 
     session = requests.Session()
-    session.headers['User-Agent'] = 'Mozilla/5.0 (compatible; FotoclubDeSprengenSync/8.0)'
+    session.headers['User-Agent'] = 'Mozilla/5.0 (compatible; FotoclubDeSprengenSync/9.0)'
 
     updated = 0
     for key, route in ROOT_PAGES.items():

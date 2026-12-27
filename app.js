@@ -98,7 +98,12 @@ function updateViewerImage() {
 function canonicalImgKey(url) {
   try {
     const u = new URL(url);
-    return (u.hostname + u.pathname).toLowerCase().replace(/\/\d+x\d+\//g, '/').replace(/\/+$/, '');
+    const cleanPath = u.pathname
+      .toLowerCase()
+      .replace(/\/\d+x\d+\//g, '/')
+      .replace(/\/s[a-z0-9_-]+\//gi, '/')
+      .replace(/\/+$/, '');
+    return `${u.hostname.toLowerCase()}${cleanPath}`;
   } catch {
     return String(url || '').toLowerCase().split('?')[0];
   }
@@ -531,11 +536,7 @@ function render(key) {
     actions.style.cssText = 'display:flex;gap:10px;flex-wrap:wrap;margin-top:12px';
     const mail = el('a', 'photo-button', '✉️ E-mail sturen');
     mail.href = 'mailto:fotoclubdesprengen@gmail.com';
-    const maps = el('a', 'photo-button', '📍 Open in Google Maps');
-    maps.href = 'https://www.google.com/maps/search/?api=1&query=Dorpshuis+De+Heerd+Griftstraat+8+Heerde';
-    maps.target = '_blank';
-    maps.rel = 'noopener noreferrer';
-    actions.append(mail, maps);
+    actions.append(mail);
     box.append(actions);
     content.append(box);
     return;
@@ -548,20 +549,39 @@ function render(key) {
     if (!hasGroups && blocks.length) content.append(textPanel(blocks));
 
     if (hasGroups) {
+      let lastYear = '';
+      const seenPageImgs = new Set();
       for (const group of p.groups) {
-        const gTitle = (group.title || group.name || '').toLowerCase();
+        const rawTitle = group.title || group.name || 'Fotocollectie';
+        const gTitle = rawTitle.toLowerCase();
         if (key === 'maandfoto' && (gTitle.includes('workshop') || gTitle.includes('estafette'))) continue;
         if (key === 'estafette' && (gTitle.includes('workshop') || gTitle.includes('maandfoto'))) continue;
+        const yearMatch = rawTitle.match(/\b20\d{2}\s*[-–]\s*20\d{2}\b/);
+        if (yearMatch) lastYear = yearMatch[0].replace(/\s+/g, '');
+        const displayTitle = (key === 'estafette' && !yearMatch && lastYear) ? `${lastYear} · ${rawTitle}` : rawTitle;
         const box = el('section', 'group');
-        box.append(el('h3', '', group.title || group.name || 'Fotocollectie'));
+        box.append(el('h3', '', displayTitle));
         if (group.theme) box.append(el('p', '', 'Thema: ' + group.theme));
         if (group.blocks?.length) {
+          const seenGrpLines = new Set();
           group.blocks.forEach(line => {
-            const t = typeof line === 'string' ? line : line.text || '';
-            if (t && t !== group.title && t !== group.theme) box.append(el('p', '', t));
+            const t = (typeof line === 'string' ? line : line.text || '').trim();
+            const lk = t.toLowerCase();
+            if (!t || t === rawTitle || t === displayTitle || t === group.theme || seenGrpLines.has(lk)) return;
+            seenGrpLines.add(lk);
+            box.append(el('p', '', t));
           });
         }
-        if (group.images?.length) box.append(gallery(group.images));
+        if (group.images?.length) {
+          const uniqueGrpImgs = dedupeImages(group.images).filter(img => {
+            const src = typeof img === 'string' ? img : img?.src || img?.url;
+            const ck = canonicalImgKey(src);
+            if (!ck || seenPageImgs.has(ck)) return false;
+            seenPageImgs.add(ck);
+            return true;
+          });
+          if (uniqueGrpImgs.length) box.append(gallery(uniqueGrpImgs));
+        }
         content.append(box);
       }
     }
