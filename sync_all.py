@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gecombineerd synchronisatiescript voor Fotoclub De Sprengen (v2.1)."""
+"""Gecombineerd synchronisatiescript voor Fotoclub De Sprengen (v2.2)."""
 import collections
 import datetime
 import html
@@ -197,8 +197,6 @@ def scrape_page(session, url, allowed_sub_prefix=None, page_key=None, shared_men
     current_group = None
     active_year = extract_year_range(title)
 
-    # Voor de eerste 3 menu's (home, nieuws, activiteiten):
-    # ontdubbel ook foto's/logo's die al in een eerder menu van deze 3 zijn verschenen.
     cross_menu_keys = shared_menu_keys if page_key in FIRST_THREE_KEYS else None
 
     for node in content_nodes:
@@ -290,7 +288,7 @@ def main():
     pages = data.setdefault('pages', {})
 
     session = requests.Session()
-    session.headers['User-Agent'] = 'Mozilla/5.0 (compatible; FotoclubDeSprengenSync/2.1)'
+    session.headers['User-Agent'] = 'Mozilla/5.0 (compatible; FotoclubDeSprengenSync/2.2)'
 
     shared_menu_keys = set()
     updated = 0
