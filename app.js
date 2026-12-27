@@ -208,23 +208,38 @@ function renderBreadcrumbs(key) {
   }
 }
 
+function normalizeKey(v) {
+  return String(v || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, '');
+}
+
 function getPageData(key) {
   const all = appData.pages || {};
   if (all[key]) return all[key];
   const fallbackMap = {
-    nieuws: 'news',
-    activiteiten: 'events',
-    jaarprogramma: 'program',
-    fotos: 'gallery',
-    maandfoto: 'month',
-    estafette: 'relay',
-    ledenfotos: 'photomembers',
-    workshopfoto: 'workshops'
+    nieuws: ['news', 'nieuws'],
+    activiteiten: ['events', 'activiteiten'],
+    jaarprogramma: ['program', 'jaarprogramma'],
+    fotos: ['gallery', 'fotos', 'foto-s'],
+    maandfoto: ['month', 'maandfoto', 'maandfoto-s', 'maandfotos'],
+    estafette: ['relay', 'estafette', 'estafette-foto', 'estafettefoto'],
+    ledenfotos: ['photomembers', 'ledenfotos', 'fotopagina-s-leden'],
+    workshopfoto: ['workshops', 'workshopfoto', 'foto-s-uit-workshops']
   };
-  if (fallbackMap[key] && all[fallbackMap[key]]) return all[fallbackMap[key]];
+  const candidates = fallbackMap[key] || [key];
+  for (const c of candidates) {
+    if (all[c]) return all[c];
+  }
+  const foundKey = Object.keys(all).find(k =>
+    candidates.some(c => normalizeKey(k) === normalizeKey(c)) ||
+    normalizeKey(all[k]?.title).includes(normalizeKey(key))
+  );
+  if (foundKey) return all[foundKey];
   if (key.startsWith('member:')) {
-    const slug = key.slice(7).toLowerCase().replace(/[^a-z0-9]+/g, '-');
+    const memberName = key.slice(7);
+    const slug = memberName.toLowerCase().replace(/[^a-z0-9]+/g, '-');
     if (all['member_' + slug]) return all['member_' + slug];
+    const mKey = Object.keys(all).find(k => normalizeKey(k).endsWith(normalizeKey(memberName)) || normalizeKey(all[k]?.title) === normalizeKey(memberName));
+    if (mKey) return all[mKey];
   }
   return {};
 }
@@ -487,6 +502,52 @@ function render(key) {
     actions.append(mail, maps);
     box.append(actions);
     content.append(box);
+    return;
+  }
+
+  // FOTOCOLLECTIES (maandfoto, workshopfoto, estafette)
+  if (['maandfoto', 'workshopfoto', 'estafette'].includes(key)) {
+    const blocks = (p.blocks || []).map(x => typeof x === 'string' ? x : x.text || '').filter(Boolean);
+    if (blocks.length) content.append(textPanel(blocks));
+
+    if (p.groups?.length) {
+      for (const group of p.groups) {
+        const box = el('section', 'group');
+        box.append(el('h3', '', group.title || group.name || 'Fotocollectie'));
+        if (group.theme) box.append(el('p', '', 'Thema: ' + group.theme));
+        if (group.blocks?.length) box.append(textPanel(group.blocks));
+        if (group.images?.length) box.append(gallery(group.images));
+        content.append(box);
+      }
+    }
+
+    if (p.images?.length) {
+      const box = el('section', 'group');
+      box.append(el('h3', '', 'Foto’s'));
+      box.append(gallery(p.images));
+      content.append(box);
+    }
+
+    // Ook eventuele gesynchroniseerde subpagina's uit site-content.json tonen
+    const allPages = appData.pages || {};
+    const prefixMap = { maandfoto: 'month', workshopfoto: 'workshop', estafette: 'relay' };
+    const subEntries = Object.entries(allPages).filter(([k, v]) =>
+      k !== key &&
+      (k.startsWith(key + '_') || k.startsWith(prefixMap[key] + '_') || k.startsWith('sub_')) &&
+      Array.isArray(v?.images) && v.images.length > 0 &&
+      normalizeKey(v?.title || '').includes(prefixMap[key])
+    );
+    for (const [, sub] of subEntries) {
+      const box = el('section', 'group');
+      box.append(el('h3', '', sub.title || 'Fotocollectie'));
+      if (sub.blocks?.length) box.append(textPanel(sub.blocks));
+      box.append(gallery(sub.images));
+      content.append(box);
+    }
+
+    if (!p.groups?.length && !p.images?.length && !subEntries.length) {
+      content.append(textPanel(['Voor deze collectie zijn nog geen foto’s gevonden in site-content.json.']));
+    }
     return;
   }
 

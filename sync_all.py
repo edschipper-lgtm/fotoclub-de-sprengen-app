@@ -1,17 +1,18 @@
 #!/usr/bin/env python3
-"""Gecombineerd synchronisatiescript voor Fotoclub De Sprengen."""
+"""Gecombineerd synchronisatiescript voor Fotoclub De Sprengen (v1.3)."""
+import collections
 import datetime
 import json
 import re
 import sys
 from pathlib import Path
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urlparse
 
 import requests
 from bs4 import BeautifulSoup
 
 BASE = 'https://www.fotoclubdesprengen.nl'
-PAGES = {
+ROOT_PAGES = {
     'home': '/',
     'nieuws': '/nieuws/',
     'activiteiten': '/activiteiten-1/',
@@ -40,7 +41,21 @@ MEMBERS = {
     'Miranda van Triest': 'miranda-van-triest',
 }
 
-def scrape(session, url):
+IMAGE_HOSTS = (
+    'fotoclubdesprengen.nl',
+    'jimdo.com',
+    'jimstatic.com',
+    'jimcdn.com',
+    'jimdo-storage.com',
+    'jimcontent.com',
+)
+
+def is_allowed_host(host):
+    if not host:
+        return False
+    return any(host == h or host.endswith('.' + h) for h in IMAGE_HOSTS)
+
+def scrape_page(session, url):
     r = session.get(url, timeout=25)
     r.raise_for_status()
     soup = BeautifulSoup(r.text, 'html.parser')
@@ -50,36 +65,50 @@ def scrape(session, url):
     else:
         root = soup.select_one('#content') or soup.select_one('main') or soup.body
         if not root:
-            return [], []
+            return '', [], [], []
         for unwanted in root.select('header,footer,nav,.jtpl-navigation,.jtpl-footer,script,style'):
             unwanted.decompose()
         nodes = [root]
 
-    texts, images = [], []
+    title = (soup.title.get_text(' ', strip=True).split(' - ')[0] if soup.title else '').strip()
+    texts, images, sub_urls = [], [], []
+
     for node in nodes:
         for tag in node.find_all(['h1', 'h2', 'h3', 'p', 'li'], recursive=True):
             t = re.sub(r'\s+', ' ', tag.get_text(' ', strip=True)).strip()
             if t and 6 < len(t) < 1600 and t not in texts:
                 if not any(v in t.lower() for v in ('cookiebeleid', 'privacyverklaring', 'wettelijke garantie')):
                     texts.append(t)
+
         for a in node.find_all('a', href=True):
             href = a['href']
-            if re.search(r'\.(?:jpg|jpeg|png|webp)(?:[?#]|$)', href, re.I):
-                src = urljoin(r.url, href)
-                if src not in images:
-                    images.append(src)
+            full_href = urljoin(r.url, href)
+            parsed = urlparse(full_href)
+            if parsed.scheme == 'https' and is_allowed_host(parsed.hostname):
+                if re.search(r'\.(?:jpg|jpeg|png|webp)(?:[?#]|$)', parsed.path, re.I):
+                    if full_href not in images:
+                        images.append(full_href)
+                elif parsed.hostname in ('www.fotoclubdesprengen.nl', 'fotoclubdesprengen.nl'):
+                    path = parsed.path.rstrip('/') + '/'
+                    if any(path.startswith(p) for p in ('/foto-s/maandfoto-s/', '/foto-s/estafette-foto/', '/workshops/', '/foto-s/')):
+                        if path != urlparse(url).path.rstrip('/') + '/' and full_href not in sub_urls:
+                            sub_urls.append(full_href)
+
         for img in node.find_all('img'):
             srcset = img.get('data-srcset') or img.get('srcset') or ''
-            options = [img.get('data-original'), img.get('data-src'), img.get('src')]
+            options = [img.get('data-original'), img.get('data-src'), img.get('data-image'), img.get('src')]
             if srcset:
                 options.insert(0, srcset.split(',')[-1].strip().split(' ')[0])
             for x in options:
                 if x and not x.startswith('data:'):
                     src = urljoin(r.url, x)
-                    if src not in images and not any(v in src.lower() for v in ('logo', 'icon', 'favicon', 'sprite')):
-                        images.append(src)
+                    parsed = urlparse(src)
+                    if parsed.scheme == 'https' and is_allowed_host(parsed.hostname):
+                        if src not in images and not any(v in src.lower() for v in ('logo', 'icon', 'favicon', 'sprite')):
+                            images.append(src)
                     break
-    return texts, images
+
+    return title, texts, images, sub_urls
 
 def main():
     out_path = Path(__file__).with_name('site-content.json')
@@ -87,23 +116,51 @@ def main():
     pages = data.setdefault('pages', {})
 
     session = requests.Session()
-    session.headers['User-Agent'] = 'Mozilla/5.0 (compatible; FotoclubDeSprengenSync/2.0)'
+    session.headers['User-Agent'] = 'Mozilla/5.0 (compatible; FotoclubDeSprengenSync/3.0)'
 
     updated = 0
-    for key, route in PAGES.items():
+    for key, route in ROOT_PAGES.items():
         try:
-            blocks, images = scrape(session, BASE + route)
-            if blocks or images:
-                pages[key] = {'title': key.title(), 'blocks': blocks[:80], 'images': images[:80], 'links': []}
+            title, blocks, images, sub_urls = scrape_page(session, BASE + route)
+            groups = []
+            if key in ('maandfoto', 'workshopfoto', 'estafette'):
+                seen_subs = set()
+                queue = collections.deque(sub_urls[:25])
+                while queue:
+                    sub_url = queue.popleft()
+                    if sub_url in seen_subs:
+                        continue
+                    seen_subs.add(sub_url)
+                    try:
+                        sub_title, sub_blocks, sub_images, _ = scrape_page(session, sub_url)
+                        if sub_images:
+                            groups.append({
+                                'title': sub_title or sub_url.rstrip('/').split('/')[-1].replace('-', ' ').title(),
+                                'blocks': sub_blocks[:20],
+                                'images': sub_images[:120],
+                            })
+                    except Exception:
+                        pass
+
+            if blocks or images or groups:
+                entry = {
+                    'title': title or key.title(),
+                    'blocks': blocks[:80],
+                    'images': images[:120],
+                    'links': [],
+                }
+                if groups:
+                    entry['groups'] = groups
+                pages[key] = entry
                 updated += 1
-                print(f'[OK] {key}: {len(blocks)} regels, {len(images)} fotos')
+                print(f'[OK] {key}: {len(blocks)} regels, {len(images)} fotos, {len(groups)} subgroepen')
         except Exception as ex:
             print(f'[FOUT] {key}: {ex}', file=sys.stderr)
 
     for name, slug in MEMBERS.items():
         key = f'member:{name}'
         try:
-            blocks, images = scrape(session, f'{BASE}/foto-s/fotopagina-s-leden/{slug}/')
+            title, blocks, images, _ = scrape_page(session, f'{BASE}/foto-s/fotopagina-s-leden/{slug}/')
             if blocks or images:
                 pages[key] = {'title': name, 'blocks': blocks, 'images': images, 'links': []}
                 updated += 1
