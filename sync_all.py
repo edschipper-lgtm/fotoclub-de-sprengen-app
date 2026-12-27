@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gecombineerd synchronisatiescript voor Fotoclub De Sprengen (v1.9)."""
+"""Gecombineerd synchronisatiescript voor Fotoclub De Sprengen (v2.0)."""
 import collections
 import datetime
 import html
@@ -220,7 +220,7 @@ def main():
     pages = data.setdefault('pages', {})
 
     session = requests.Session()
-    session.headers['User-Agent'] = 'Mozilla/5.0 (compatible; FotoclubDeSprengenSync/9.0)'
+    session.headers['User-Agent'] = 'Mozilla/5.0 (compatible; FotoclubDeSprengenSync/10.0)'
 
     updated = 0
     for key, route in ROOT_PAGES.items():

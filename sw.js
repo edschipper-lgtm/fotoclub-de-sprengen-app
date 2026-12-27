@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sprengen-v14';
+const CACHE_NAME = 'sprengen-v15';
 const ASSETS = [
   './index.html',
   './app.js',

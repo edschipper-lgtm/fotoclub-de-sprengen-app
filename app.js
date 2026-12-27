@@ -556,11 +556,23 @@ function render(key) {
         const gTitle = rawTitle.toLowerCase();
         if (key === 'maandfoto' && (gTitle.includes('workshop') || gTitle.includes('estafette'))) continue;
         if (key === 'estafette' && (gTitle.includes('workshop') || gTitle.includes('maandfoto'))) continue;
-        const yearMatch = rawTitle.match(/\b20\d{2}\s*[-–]\s*20\d{2}\b/);
-        if (yearMatch) lastYear = yearMatch[0].replace(/\s+/g, '');
-        const displayTitle = (key === 'estafette' && !yearMatch && lastYear) ? `${lastYear} · ${rawTitle}` : rawTitle;
+        const yearMatch = rawTitle.match(/\b(20\d{2})\s*[-–]\s*(20\d{2})\b/);
+        const normalizedYear = yearMatch ? `${yearMatch[1]} – ${yearMatch[2]}` : '';
+        const isNewYear = Boolean(normalizedYear && normalizedYear !== lastYear);
+        if (normalizedYear) lastYear = normalizedYear;
+
         const box = el('section', 'group');
-        box.append(el('h3', '', displayTitle));
+        let displayTitle = rawTitle;
+        if (key === 'estafette') {
+          if (isNewYear) {
+            box.append(el('h3', '', lastYear));
+          }
+          const serieTitle = rawTitle.replace(/\b20\d{2}\s*[-–]\s*20\d{2}\s*·?\s*/i, '').trim() || rawTitle;
+          displayTitle = serieTitle;
+          box.append(el('h4', '', serieTitle));
+        } else {
+          box.append(el('h3', '', displayTitle));
+        }
         if (group.theme) box.append(el('p', '', 'Thema: ' + group.theme));
         if (group.blocks?.length) {
           const seenGrpLines = new Set();
