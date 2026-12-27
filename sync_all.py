@@ -52,7 +52,10 @@ IMAGE_HOSTS = (
 )
 
 SKIP_IMG_TOKENS = ('logo', 'icon', 'favicon', 'sprite', 'placeholder', 'spinner', 'blank.')
-IMG_EXT_RE = re.compile(r'https://[^\s"'<>()]+?\.(?:jpg|jpeg|png|webp)(?:\?[^\s"'<>()]*)?', re.I)
+IMG_EXT_RE = re.compile(
+    r"""https://[^\s"'<> ()]+?\.(?:jpg|jpeg|png|webp)(?:\?[^\s"'<> ()]*)?""",
+    re.I
+)
 
 def is_allowed_host(host):
     if not host:
