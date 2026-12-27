@@ -260,9 +260,8 @@ function render(key) {
     return;
   }
 
-  // FOTO'S OVERZICHT + UPLOAD KNOP
+  // FOTO'S OVERZICHT
   if (key === 'fotos') {
-    content.append(renderUploadPanel());
     const panel = el('section', 'group');
     panel.append(el('h3', '', 'Bekijk onze fotocollecties'));
     for (const [id, label] of PHOTO_SECTIONS) {
