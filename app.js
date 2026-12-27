@@ -546,7 +546,20 @@ function render(key) {
     }
 
     if (!p.groups?.length && !p.images?.length && !subEntries.length) {
-      content.append(textPanel(['Voor deze collectie zijn nog geen foto’s gevonden in site-content.json.']));
+      const jimdoLinks = {
+        maandfoto: 'https://www.fotoclubdesprengen.nl/foto-s/maandfoto-s/',
+        workshopfoto: 'https://www.fotoclubdesprengen.nl/workshops/',
+        estafette: 'https://www.fotoclubdesprengen.nl/foto-s/estafette-foto/'
+      };
+      const emptyBox = textPanel(['Voor deze collectie zijn nog geen foto’s gevonden in site-content.json (waarschijnlijk staan de foto’s op Jimdo in een galerij-widget die niet direct door sync_all.py wordt uitgelezen).']);
+      if (jimdoLinks[key]) {
+        const ext = el('a', 'photo-button', 'Bekijk op Jimdo-website');
+        ext.href = jimdoLinks[key];
+        ext.target = '_blank';
+        ext.rel = 'noopener noreferrer';
+        emptyBox.append(ext);
+      }
+      content.append(emptyBox);
     }
     return;
   }

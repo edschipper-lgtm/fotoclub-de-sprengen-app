@@ -151,6 +151,11 @@ def main():
                 }
                 if groups:
                     entry['groups'] = groups
+                prev = pages.get(key) or {}
+                if not entry.get('images') and prev.get('images'):
+                    entry['images'] = prev['images']
+                if not entry.get('groups') and prev.get('groups'):
+                    entry['groups'] = prev['groups']
                 pages[key] = entry
                 updated += 1
                 print(f'[OK] {key}: {len(blocks)} regels, {len(images)} fotos, {len(groups)} subgroepen')
